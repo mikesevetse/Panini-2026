@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panini FIFA World Cup 2026 — Ma Collection</title>
@@ -72,6 +70,9 @@ body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-seri
 .share-btn.copy{border-color:#4caf80;color:#4caf80}.share-btn.copy:hover{background:rgba(76,175,128,.15)}
 #share-area{width:100%;min-height:220px;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#e8f4f8;font-size:12px;line-height:1.7;resize:vertical;margin-bottom:8px}
 #share-hint{font-size:11px;color:#8bb8d4}
+.sync-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;margin-bottom:4px}
+.sync-card-title{font-size:14px;font-weight:700;color:#ffd700;margin-bottom:8px}
+.sync-desc{font-size:12px;color:#8bb8d4;margin-bottom:12px;line-height:1.5}
 /* MODAL ÉDITION */
 #edit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center}
 #edit-overlay.open{display:flex}
@@ -90,6 +91,8 @@ body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-seri
 .ebtn-reset{background:rgba(239,83,80,.2);color:#ef5350;border:1px solid #ef5350;margin-right:auto}
 .edit-hint{font-size:11px;color:#8bb8d4;margin-bottom:16px}
 </style>
+
+<script>try{localStorage.setItem('panini_wc2026_v2',"{\"MEX1\":1,\"MEX3\":1,\"MEX4\":1,\"MEX5\":2,\"MEX6\":1,\"MEX7\":1,\"MEX8\":1,\"MEX9\":1,\"MEX11\":1,\"MEX13\":1,\"MEX14\":1,\"MEX15\":1,\"MEX16\":1,\"MEX17\":1,\"MEX20\":1,\"RSA1\":1,\"RSA2\":1,\"RSA3\":1,\"RSA7\":1,\"RSA8\":2,\"RSA9\":1,\"RSA10\":1,\"RSA11\":1,\"RSA12\":1,\"RSA13\":1,\"RSA14\":1,\"RSA15\":2,\"RSA16\":1,\"KOR1\":1,\"KOR2\":1,\"KOR3\":1,\"KOR4\":1,\"KOR6\":1,\"KOR8\":2,\"KOR9\":1,\"KOR10\":1,\"KOR12\":1,\"KOR13\":1,\"KOR16\":2,\"KOR18\":1,\"KOR19\":1,\"CZE1\":1,\"CZE3\":1,\"CZE5\":1,\"CZE7\":2,\"CZE8\":1,\"CZE10\":2,\"CZE12\":1,\"CZE13\":1,\"CZE14\":1,\"CZE15\":1,\"CZE17\":1,\"CZE18\":1,\"CZE19\":1,\"CZE20\":1,\"CAN1\":1,\"CAN2\":1,\"CAN3\":1,\"CAN5\":1,\"CAN6\":1,\"CAN8\":1,\"CAN9\":1,\"CAN10\":1,\"CAN11\":2,\"CAN12\":1,\"CAN13\":1,\"CAN14\":1,\"CAN16\":1,\"CAN17\":1,\"CAN18\":1,\"CAN19\":1,\"BIH1\":1,\"BIH2\":2,\"BIH3\":1,\"BIH4\":1,\"BIH6\":1,\"BIH9\":2,\"BIH10\":1,\"BIH13\":1,\"BIH14\":1,\"BIH16\":1,\"BIH17\":1,\"BIH19\":1,\"QAT1\":1,\"QAT2\":1,\"QAT3\":1,\"QAT4\":2,\"QAT7\":1,\"QAT8\":1,\"QAT13\":1,\"QAT14\":1,\"QAT16\":1,\"QAT17\":2,\"QAT18\":1,\"QAT19\":2,\"QAT20\":1,\"SUI2\":1,\"SUI4\":1,\"SUI6\":1,\"SUI7\":1,\"SUI8\":1,\"SUI11\":1,\"SUI12\":1,\"SUI14\":1,\"SUI16\":1,\"SUI17\":1,\"SUI19\":1,\"SUI20\":1,\"BRA1\":1,\"BRA3\":1,\"BRA4\":1,\"BRA5\":1,\"BRA6\":1,\"BRA7\":1,\"BRA8\":1,\"BRA10\":1,\"BRA11\":1,\"BRA12\":1,\"BRA13\":1,\"BRA14\":1,\"BRA15\":1,\"BRA16\":1,\"BRA17\":1,\"BRA19\":1,\"BRA20\":1,\"MAR1\":1,\"MAR5\":1,\"MAR6\":1,\"MAR7\":1,\"MAR9\":1,\"MAR10\":1,\"MAR12\":1,\"MAR13\":1,\"MAR15\":1,\"MAR18\":1,\"MAR19\":1,\"HAI1\":1,\"HAI4\":1,\"HAI7\":1,\"HAI8\":1,\"HAI10\":1,\"HAI12\":1,\"HAI14\":1,\"HAI16\":1,\"HAI18\":1,\"HAI19\":1,\"HAI20\":1,\"SCO1\":1,\"SCO5\":1,\"SCO6\":2,\"SCO9\":1,\"SCO12\":1,\"SCO14\":1,\"SCO16\":1,\"SCO17\":1,\"SCO18\":1,\"SCO19\":2,\"SCO20\":1,\"USA1\":1,\"USA2\":1,\"USA4\":1,\"USA5\":2,\"USA6\":2,\"USA8\":1,\"USA9\":1,\"USA11\":1,\"USA12\":1,\"USA13\":1,\"USA14\":1,\"USA15\":1,\"USA16\":1,\"USA17\":2,\"USA18\":1,\"USA19\":1,\"PAR1\":2,\"PAR2\":1,\"PAR3\":1,\"PAR4\":1,\"PAR5\":1,\"PAR7\":1,\"PAR8\":1,\"PAR9\":1,\"PAR10\":2,\"PAR15\":2,\"PAR18\":1,\"PAR20\":1,\"AUS1\":1,\"AUS2\":1,\"AUS3\":1,\"AUS6\":1,\"AUS7\":1,\"AUS8\":1,\"AUS9\":1,\"AUS10\":1,\"AUS11\":1,\"AUS12\":1,\"AUS14\":1,\"AUS15\":1,\"AUS16\":1,\"AUS17\":1,\"AUS18\":1,\"AUS19\":1,\"AUS20\":1,\"TUR1\":1,\"TUR2\":1,\"TUR6\":1,\"TUR7\":1,\"TUR9\":1,\"TUR11\":1,\"TUR12\":2,\"TUR13\":1,\"TUR15\":1,\"TUR16\":2,\"TUR17\":1,\"TUR18\":1,\"TUR20\":1,\"GER1\":1,\"GER2\":1,\"GER3\":1,\"GER4\":1,\"GER6\":1,\"GER7\":1,\"GER9\":1,\"GER10\":1,\"GER11\":1,\"GER12\":1,\"GER13\":1,\"GER14\":1,\"GER15\":2,\"GER16\":1,\"GER17\":1,\"GER18\":1,\"GER19\":1,\"GER20\":1,\"CUW1\":1,\"CUW2\":1,\"CUW3\":1,\"CUW4\":1,\"CUW8\":2,\"CUW9\":1,\"CUW11\":2,\"CUW12\":1,\"CUW13\":1,\"CUW14\":1,\"CUW16\":2,\"CUW17\":2,\"CUW19\":1,\"CIV1\":1,\"CIV2\":1,\"CIV3\":1,\"CIV4\":1,\"CIV5\":1,\"CIV6\":1,\"CIV7\":1,\"CIV8\":1,\"CIV9\":1,\"CIV16\":2,\"CIV14\":1,\"CIV18\":1,\"CIV19\":1,\"CIV20\":2,\"ECU1\":1,\"ECU2\":1,\"ECU3\":1,\"ECU8\":1,\"ECU9\":1,\"ECU10\":1,\"ECU13\":1,\"ECU16\":1,\"ECU14\":1,\"ECU15\":1,\"ECU17\":1,\"ECU18\":1,\"ECU19\":1,\"ECU20\":1,\"NED2\":1,\"NED3\":1,\"NED4\":1,\"NED5\":1,\"NED7\":2,\"NED8\":1,\"NED10\":1,\"NED12\":1,\"NED13\":1,\"NED14\":1,\"NED15\":1,\"NED16\":1,\"NED17\":1,\"NED18\":2,\"NED19\":1,\"JPN1\":2,\"JPN5\":1,\"JPN7\":2,\"JPN8\":1,\"JPN9\":1,\"JPN11\":1,\"JPN12\":1,\"JPN13\":1,\"JPN14\":1,\"JPN15\":1,\"JPN17\":2,\"JPN19\":1,\"SWE1\":1,\"SWE2\":1,\"SWE4\":1,\"SWE5\":1,\"SWE6\":1,\"SWE8\":1,\"SWE9\":2,\"SWE10\":1,\"SWE11\":2,\"SWE12\":1,\"SWE13\":1,\"SWE14\":1,\"SWE16\":1,\"SWE18\":1,\"SWE19\":1,\"TUN1\":1,\"TUN2\":1,\"TUN3\":1,\"TUN5\":1,\"TUN6\":1,\"TUN8\":1,\"TUN9\":1,\"TUN10\":1,\"TUN11\":1,\"TUN12\":1,\"TUN14\":1,\"TUN17\":1,\"BEL1\":1,\"BEL2\":1,\"BEL3\":1,\"BEL5\":1,\"BEL6\":1,\"BEL8\":1,\"BEL9\":1,\"BEL12\":1,\"BEL13\":1,\"BEL14\":1,\"BEL15\":1,\"BEL17\":1,\"BEL18\":2,\"BEL19\":1,\"BEL20\":1,\"EGY1\":1,\"EGY2\":1,\"EGY3\":1,\"EGY5\":1,\"EGY6\":1,\"EGY7\":1,\"EGY8\":1,\"EGY13\":1,\"EGY16\":1,\"EGY19\":1,\"IRA1\":1,\"IRA2\":1,\"IRA3\":2,\"IRA4\":1,\"IRA5\":1,\"IRA6\":1,\"IRA7\":1,\"IRA9\":1,\"IRA10\":1,\"IRA11\":1,\"IRA12\":1,\"IRA13\":1,\"IRA15\":1,\"IRA16\":1,\"IRA17\":1,\"IRA18\":1,\"IRA19\":2,\"IRA20\":1,\"NZL1\":1,\"NZL2\":2,\"NZL3\":1,\"NZL5\":1,\"NZL6\":1,\"NZL8\":1,\"NZL9\":1,\"NZL12\":1,\"NZL16\":1,\"NZL19\":2,\"NZL20\":1,\"ESP2\":2,\"ESP5\":2,\"ESP6\":1,\"ESP8\":1,\"ESP10\":1,\"ESP11\":1,\"ESP14\":1,\"ESP15\":1,\"ESP16\":1,\"ESP17\":1,\"ESP18\":1,\"ESP19\":1,\"ESP20\":1,\"CVE2\":1,\"CVE3\":1,\"CVE4\":1,\"CVE6\":1,\"CVE5\":1,\"CVE7\":1,\"CVE10\":1,\"CVE11\":1,\"CVE15\":2,\"CVE16\":1,\"CVE19\":1,\"SAU1\":1,\"SAU3\":1,\"SAU5\":2,\"SAU6\":1,\"SAU9\":1,\"SAU10\":1,\"SAU11\":1,\"SAU12\":1,\"SAU13\":1,\"SAU14\":1,\"SAU15\":1,\"SAU17\":1,\"SAU18\":1,\"SAU19\":2,\"URU2\":2,\"URU3\":1,\"URU4\":2,\"URU5\":1,\"URU6\":1,\"URU7\":1,\"URU8\":1,\"URU10\":1,\"URU12\":1,\"URU14\":1,\"URU15\":1,\"URU18\":1,\"FRA1\":1,\"FRA3\":1,\"FRA4\":2,\"FRA5\":1,\"FRA7\":1,\"FRA9\":1,\"FRA10\":1,\"FRA11\":1,\"FRA12\":1,\"FRA13\":1,\"FRA14\":1,\"FRA15\":1,\"FRA16\":1,\"FRA17\":2,\"FRA18\":1,\"FRA19\":1,\"FRA20\":1,\"SEN1\":1,\"SEN2\":1,\"SEN3\":1,\"SEN4\":1,\"SEN5\":1,\"SEN7\":1,\"SEN8\":1,\"SEN9\":2,\"SEN10\":1,\"SEN11\":1,\"SEN12\":1,\"SEN14\":1,\"SEN15\":1,\"SEN17\":1,\"SEN19\":1,\"IRQ1\":1,\"IRQ3\":1,\"IRQ4\":2,\"IRQ5\":1,\"IRQ6\":1,\"IRQ8\":1,\"IRQ9\":1,\"IRQ10\":1,\"IRQ11\":1,\"IRQ12\":1,\"IRQ13\":1,\"IRQ15\":2,\"IRQ16\":1,\"IRQ17\":1,\"IRQ18\":1,\"IRQ19\":1,\"IRQ20\":1,\"NOR1\":1,\"NOR2\":1,\"NOR3\":1,\"NOR6\":1,\"NOR7\":2,\"NOR8\":1,\"NOR9\":1,\"NOR11\":1,\"NOR12\":1,\"NOR13\":1,\"NOR14\":1,\"NOR16\":1,\"NOR17\":1,\"NOR18\":1,\"NOR19\":1,\"NOR20\":1,\"ARG1\":2,\"ARG2\":1,\"ARG4\":1,\"ARG6\":1,\"ARG9\":1,\"ARG14\":2,\"ARG15\":1,\"ARG16\":1,\"ARG17\":1,\"ARG18\":1,\"ARG19\":1,\"ARG20\":1,\"ARG13\":2,\"ALG2\":1,\"ALG4\":1,\"ALG6\":1,\"ALG7\":1,\"ALG9\":1,\"ALG10\":1,\"ALG12\":1,\"ALG14\":1,\"ALG15\":1,\"ALG16\":1,\"ALG17\":1,\"ALG19\":2,\"AUT1\":1,\"AUT2\":1,\"AUT3\":1,\"AUT4\":1,\"AUT5\":1,\"AUT6\":1,\"AUT7\":1,\"AUT8\":1,\"AUT9\":1,\"AUT10\":1,\"AUT11\":1,\"AUT12\":1,\"AUT13\":1,\"AUT14\":1,\"AUT15\":1,\"AUT16\":2,\"AUT18\":2,\"AUT20\":2,\"JOR1\":1,\"JOR2\":1,\"JOR3\":1,\"JOR5\":1,\"JOR6\":1,\"JOR10\":1,\"JOR11\":1,\"JOR12\":1,\"JOR13\":1,\"JOR14\":1,\"JOR15\":1,\"JOR17\":1,\"JOR18\":1,\"JOR19\":1,\"JOR20\":1,\"POR1\":1,\"POR2\":1,\"POR3\":1,\"POR4\":1,\"POR5\":1,\"POR6\":1,\"POR7\":1,\"POR8\":1,\"POR9\":1,\"POR10\":1,\"POR12\":1,\"POR13\":1,\"POR14\":1,\"POR15\":1,\"POR16\":1,\"POR17\":1,\"POR19\":1,\"POR20\":1,\"COD2\":1,\"COD4\":1,\"COD5\":1,\"COD7\":2,\"COD9\":1,\"COD10\":1,\"COD11\":1,\"COD12\":1,\"COD14\":2,\"COD15\":1,\"COD16\":2,\"COD17\":1,\"COD19\":1,\"COD20\":1,\"UZB1\":1,\"UZB2\":1,\"UZB3\":2,\"UZB4\":1,\"UZB5\":1,\"UZB6\":1,\"UZB10\":1,\"UZB12\":2,\"UZB13\":1,\"UZB14\":1,\"UZB17\":1,\"UZB18\":1,\"UZB19\":1,\"UZB20\":2,\"COL1\":1,\"COL4\":1,\"COL6\":1,\"COL7\":1,\"COL10\":1,\"COL11\":1,\"COL13\":1,\"COL14\":1,\"COL17\":1,\"COL18\":2,\"COL20\":2,\"ENG1\":1,\"ENG2\":1,\"ENG3\":1,\"ENG4\":1,\"ENG5\":1,\"ENG6\":1,\"ENG7\":1,\"ENG8\":1,\"ENG9\":1,\"ENG11\":1,\"ENG13\":1,\"ENG14\":1,\"ENG15\":1,\"ENG16\":1,\"ENG17\":1,\"CRO1\":1,\"CRO2\":1,\"CRO4\":1,\"CRO6\":1,\"CRO8\":1,\"CRO9\":1,\"CRO10\":1,\"CRO11\":1,\"CRO12\":2,\"CRO14\":1,\"CRO15\":1,\"CRO16\":1,\"CRO18\":1,\"CRO19\":1,\"GHA1\":1,\"GHA4\":1,\"GHA5\":1,\"GHA6\":1,\"GHA7\":1,\"GHA8\":1,\"GHA9\":1,\"GHA10\":1,\"GHA12\":1,\"GHA13\":2,\"GHA15\":2,\"GHA16\":1,\"GHA17\":1,\"GHA18\":2,\"GHA19\":2,\"GHA20\":1,\"PAN1\":1,\"PAN2\":1,\"PAN4\":1,\"PAN5\":1,\"PAN6\":2,\"PAN7\":1,\"PAN8\":1,\"PAN9\":1,\"PAN11\":1,\"PAN12\":1,\"PAN13\":1,\"PAN15\":2,\"PAN16\":1,\"PAN17\":1,\"PAN18\":1,\"PAN19\":2,\"PAN20\":1,\"FWC6\":1,\"MEX10\":1,\"MEX12\":1,\"KOR7\":1,\"SUI18\":1,\"SCO2\":1,\"QAT5\":1,\"QAT10\":1,\"HAI11\":1,\"BRA2\":1,\"CAN7\":1,\"MAR16\":1,\"MAR2\":1,\"BIH18\":1,\"BIH15\":1,\"FWC5\":1,\"00\":1,\"FWC1\":1,\"FWC3\":1,\"FWC4\":1,\"FWC7\":1,\"FWC8\":1,\"MUS1\":1,\"MUS2\":1,\"MUS3\":1,\"MUS4\":1,\"MUS5\":1,\"MUS6\":1,\"MUS7\":1,\"MUS9\":2,\"MUS10\":2,\"MUS11\":2}");localStorage.setItem('panini_wc2026_edits',"{}");}catch(e){}</script>
 </head>
 <body>
 <div id="header">
@@ -100,21 +103,22 @@ body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-seri
       <p>United Edition — Gestionnaire de Collection</p>
     </div>
     <div id="header-pct">
-      <div id="pct-num">0%</div>
-      <div id="pct-sub">0 / 980</div>
+      <div id="pct-num">72%</div>
+      <div id="pct-sub">707 / 980</div>
     </div>
   </div>
-  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="progress-bar"><div id="progress-fill" style="width: 72%;"></div></div>
   <div id="stats-row">
-    <span class="stat-ok">✅ <span id="s-owned">0</span> possédés</span>
-    <span class="stat-miss">❌ <span id="s-miss">980</span> manquants</span>
-    <span class="stat-dbl">🔁 <span id="s-dbl">0</span> doubles</span>
+    <span class="stat-ok">✅ <span id="s-owned">707</span> possédés</span>
+    <span class="stat-miss">❌ <span id="s-miss">273</span> manquants</span>
+    <span class="stat-dbl">🔁 <span id="s-dbl">81</span> doubles</span>
   </div>
   <div id="tabs">
-    <button class="tab active" onclick="showTab('album',this)">📔 Album</button>
-    <button class="tab" id="tab-miss-btn" onclick="showTab('manquants',this)">❌ Manquants</button>
-    <button class="tab" id="tab-dbl-btn" onclick="showTab('doubles',this)">🔁 Doubles</button>
+    <button class="tab" onclick="showTab('album',this)">📔 Album</button>
+    <button class="tab" id="tab-miss-btn" onclick="showTab('manquants',this)">❌ Manquants (273)</button>
+    <button class="tab" id="tab-dbl-btn" onclick="showTab('doubles',this)">🔁 Doubles (81)</button>
     <button class="tab" onclick="showTab('partager',this)">📤 Partager</button>
+    <button class="tab active" onclick="showTab('sync',this)">🔄 Sync famille</button>
   </div>
 </div>
 
@@ -126,14 +130,158 @@ body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-seri
     <span class="leg leg-d">×2 En double</span>
   </div>
 
-  <div id="tab-album">
-    <div id="div-specials" style="margin-bottom:20px">
-      <div class="sec-title">⭐ Stickers Spéciaux & FIFA Museum (20)</div>
-      <div class="chips" id="special-chips"></div>
+  <div id="tab-album" style="display: none;">
+    <div id="div-specials" style="margin-bottom: 20px; display: block;">
+      <div class="sec-title">⭐ Stickers Spéciaux &amp; FIFA Museum (20)</div>
+      <div class="chips" id="special-chips"><span class="chip foil owned" title="00 — We Are Panini">00</span><span class="chip foil owned" title="FWC1 — Official Emblem">FWC1</span><span class="chip foil" title="FWC2 — Official Emblem (2)">FWC2</span><span class="chip foil owned" title="FWC3 — Official Mascots">FWC3</span><span class="chip foil owned" title="FWC4 — Official Slogan">FWC4</span><span class="chip foil owned" title="FWC5 — Official Ball">FWC5</span><span class="chip foil owned" title="FWC6 — Canada — Host Cities">FWC6</span><span class="chip foil owned" title="FWC7 — Mexico — Host Cities">FWC7</span><span class="chip foil owned" title="FWC8 — USA — Host Cities">FWC8</span><span class="chip foil owned" title="MUS1 — FIFA Museum — Uruguay 1930 (Museum)">MUS1</span><span class="chip foil owned" title="MUS2 — FIFA Museum — Italy 1934 (Museum)">MUS2</span><span class="chip foil owned" title="MUS3 — FIFA Museum — Italy 1938 (Museum)">MUS3</span><span class="chip foil owned" title="MUS4 — FIFA Museum — Brazil 1950 (Museum)">MUS4</span><span class="chip foil owned" title="MUS5 — FIFA Museum — W.Germany 1954 (Museum)">MUS5</span><span class="chip foil owned" title="MUS6 — FIFA Museum — Brazil 1958 (Museum)">MUS6</span><span class="chip foil owned" title="MUS7 — FIFA Museum — Brazil 1962 (Museum)">MUS7</span><span class="chip foil" title="MUS8 — FIFA Museum — England 1966 (Museum)">MUS8</span><span class="chip foil double" title="MUS9 — FIFA Museum — Brazil 1970 (Museum)">MUS9 ×2</span><span class="chip foil double" title="MUS10 — FIFA Museum — W.Germany 1974 (Museum)">MUS10 ×2</span><span class="chip foil double" title="MUS11 — FIFA Museum — Argentina 1978 (Museum)">MUS11 ×2</span></div>
     </div>
-    <input type="search" id="search-box" placeholder="🔍 Rechercher une équipe..." oninput="filterTeams(this.value)">
-    <div id="team-grid"></div>
-    <div id="team-detail">
+    <input type="search" id="search-box" placeholder="🔍 Rechercher une équipe..." oninput="filterTeams(this.value)" style="display: block;">
+    <div id="team-grid" style="display: grid;"><button class="team-card"><div class="team-flag">🇿🇦</div>
+      <div class="team-name">Afrique du Sud</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇩🇿</div>
+      <div class="team-name">Algérie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇩🇪</div>
+      <div class="team-name">Allemagne</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:90%"></div></div>
+      <div class="team-count">18/20</div></button><button class="team-card"><div class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+      <div class="team-name">Angleterre</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇸🇦</div>
+      <div class="team-name">Arabie Saoudite</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇦🇷</div>
+      <div class="team-name">Argentine</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇦🇺</div>
+      <div class="team-name">Australie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇦🇹</div>
+      <div class="team-name">Autriche</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:90%"></div></div>
+      <div class="team-count">18/20</div></button><button class="team-card"><div class="team-flag">🇧🇪</div>
+      <div class="team-name">Belgique</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇧🇦</div>
+      <div class="team-name">Bosnie-Herzégovine</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇧🇷</div>
+      <div class="team-name">Brésil</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:90%"></div></div>
+      <div class="team-count">18/20</div></button><button class="team-card"><div class="team-flag">🇨🇦</div>
+      <div class="team-name">Canada</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇨🇻</div>
+      <div class="team-name">Cap-Vert</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:55%"></div></div>
+      <div class="team-count">11/20</div></button><button class="team-card"><div class="team-flag">🇨🇴</div>
+      <div class="team-name">Colombie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:55%"></div></div>
+      <div class="team-count">11/20</div></button><button class="team-card"><div class="team-flag">🇨🇩</div>
+      <div class="team-name">Congo DR</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇰🇷</div>
+      <div class="team-name">Corée du Sud</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇨🇮</div>
+      <div class="team-name">Côte d'Ivoire</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇭🇷</div>
+      <div class="team-name">Croatie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇨🇼</div>
+      <div class="team-name">Curaçao</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+      <div class="team-name">Écosse</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇪🇬</div>
+      <div class="team-name">Égypte</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:50%"></div></div>
+      <div class="team-count">10/20</div></button><button class="team-card"><div class="team-flag">🇪🇨</div>
+      <div class="team-name">Équateur</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇪🇸</div>
+      <div class="team-name">Espagne</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇺🇸</div>
+      <div class="team-name">États-Unis</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:80%"></div></div>
+      <div class="team-count">16/20</div></button><button class="team-card"><div class="team-flag">🇫🇷</div>
+      <div class="team-name">France</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇬🇭</div>
+      <div class="team-name">Ghana</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:80%"></div></div>
+      <div class="team-count">16/20</div></button><button class="team-card"><div class="team-flag">🇭🇹</div>
+      <div class="team-name">Haïti</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇮🇶</div>
+      <div class="team-name">Irak</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇮🇷</div>
+      <div class="team-name">Iran</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:90%"></div></div>
+      <div class="team-count">18/20</div></button><button class="team-card"><div class="team-flag">🇯🇵</div>
+      <div class="team-name">Japon</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇯🇴</div>
+      <div class="team-name">Jordanie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇲🇦</div>
+      <div class="team-name">Maroc</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇲🇽</div>
+      <div class="team-name">Mexico</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇳🇴</div>
+      <div class="team-name">Norvège</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:80%"></div></div>
+      <div class="team-count">16/20</div></button><button class="team-card"><div class="team-flag">🇳🇿</div>
+      <div class="team-name">Nouvelle-Zélande</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:55%"></div></div>
+      <div class="team-count">11/20</div></button><button class="team-card"><div class="team-flag">🇺🇿</div>
+      <div class="team-name">Ouzbékistan</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇵🇦</div>
+      <div class="team-name">Panama</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:85%"></div></div>
+      <div class="team-count">17/20</div></button><button class="team-card"><div class="team-flag">🇵🇾</div>
+      <div class="team-name">Paraguay</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇳🇱</div>
+      <div class="team-name">Pays-Bas</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇵🇹</div>
+      <div class="team-name">Portugal</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:90%"></div></div>
+      <div class="team-count">18/20</div></button><button class="team-card"><div class="team-flag">🇶🇦</div>
+      <div class="team-name">Qatar</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇸🇳</div>
+      <div class="team-name">Sénégal</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇸🇪</div>
+      <div class="team-name">Suède</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:75%"></div></div>
+      <div class="team-count">15/20</div></button><button class="team-card"><div class="team-flag">🇨🇭</div>
+      <div class="team-name">Suisse</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇨🇿</div>
+      <div class="team-name">Tchéquie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:70%"></div></div>
+      <div class="team-count">14/20</div></button><button class="team-card"><div class="team-flag">🇹🇳</div>
+      <div class="team-name">Tunisie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button><button class="team-card"><div class="team-flag">🇹🇷</div>
+      <div class="team-name">Turquie</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:65%"></div></div>
+      <div class="team-count">13/20</div></button><button class="team-card"><div class="team-flag">🇺🇾</div>
+      <div class="team-name">Uruguay</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:60%"></div></div>
+      <div class="team-count">12/20</div></button></div>
+    <div id="team-detail" style="display: none;">
       <button id="back-btn" onclick="closeTeam()">← Retour aux équipes</button>
       <div id="team-detail-title"></div>
       <div id="sticker-grid"></div>
@@ -163,10 +311,53 @@ body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-seri
       <button class="share-btn dbl" onclick="generateShare('dbl')">🔁 Générer liste doubles</button>
       <button class="share-btn copy" id="copy-btn" onclick="copyShare()" style="display:none">📋 Copier</button>
     </div>
-    <textarea id="share-area" readonly placeholder="Clique sur un bouton ci-dessus pour générer ta liste..."></textarea>
+    <textarea id="share-area" readonly="" placeholder="Clique sur un bouton ci-dessus pour générer ta liste..."></textarea>
     <div id="share-hint">Colle ce texte dans WhatsApp, Telegram ou SMS pour échanger tes stickers !</div>
   </div>
-</div>
+
+  <!-- SYNC FAMILLE -->
+  <div id="tab-sync" style="display: block;">
+    <div class="sec-title">🔄 Sync Famille</div>
+
+    <!-- EXPORT -->
+    <div class="sync-card">
+      <div class="sync-card-title">📤 Exporter ma collection</div>
+      <p class="sync-desc">Génère un code à envoyer par WhatsApp à un membre de ta famille. Il pourra l'importer dans son application.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <input id="export-name" type="text" placeholder="Ton prénom (ex: Miguel)" style="flex:1;min-width:120px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8f4f8;font-size:13px;outline:none">
+        <button class="share-btn copy" onclick="exportCollection()" style="white-space:nowrap">📤 Générer le code</button>
+      </div>
+      <textarea id="export-area" readonly="" placeholder="Clique sur Générer..." style="width:100%;height:120px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#e8f4f8;font-size:11px;resize:vertical;margin-bottom:6px"></textarea>
+      <button class="share-btn copy" id="copy-export-btn" onclick="copyExport()" style="display:none">📋 Copier le code</button>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin:20px 0"></div>
+
+    <!-- IMPORT -->
+    <div class="sync-card">
+      <div class="sync-card-title">📥 Importer la collection d'un membre</div>
+      <p class="sync-desc">Colle ici le code reçu par WhatsApp d'un membre de ta famille pour voir ou fusionner sa collection.</p>
+      <textarea id="import-area" placeholder="Colle le code ici..." style="width:100%;height:120px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8f4f8;font-size:11px;resize:vertical;margin-bottom:10px;outline:none"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="share-btn miss" onclick="importPreview()">👁 Aperçu</button>
+        <button class="share-btn dbl" onclick="importMerge()">🔀 Fusionner (garder mes données + ajouter les siennes)</button>
+        <button class="share-btn copy" onclick="importReplace()" style="border-color:#ef5350;color:#ef5350">⚠️ Remplacer ma collection</button>
+      </div>
+      <div id="import-result" style="margin-top:12px;font-size:12px;color:#8bb8d4"><div style="color:#ffa726;font-weight:600">✅ Collection remplacée par celle de DIDI.</div></div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin:20px 0"></div>
+
+    <!-- SAUVEGARDER sur GitHub -->
+    <div class="sync-card">
+      <div class="sync-card-title">💾 Mettre à jour GitHub</div>
+      <p class="sync-desc">Pour que ta famille voie ta collection à jour sur le lien GitHub, tu dois remplacer le fichier <code style="background:rgba(255,255,255,.1);padding:2px 5px;border-radius:4px">index.html</code> sur GitHub avec le fichier exporté.</p>
+      <button class="share-btn copy" onclick="downloadHTML()">⬇️ Télécharger index.html avec mes données</button>
+      <div style="margin-top:10px;font-size:11px;color:#8bb8d4;line-height:1.6">
+        Ensuite sur GitHub : <strong style="color:#ffd700">Code → index.html → ✏️ Edit → tout sélectionner → coller → Commit</strong>
+      </div>
+    </div>
+  </div>
 
 <!-- MODAL ÉDITION STICKER -->
 <div id="edit-overlay" onclick="closeEditModal(event)">
@@ -1232,12 +1423,13 @@ function showTab(t,btn){
   curTab=t;
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  ['album','manquants','doubles','partager'].forEach(id=>{
+  ['album','manquants','doubles','partager','sync'].forEach(id=>{
     document.getElementById('tab-'+id).style.display=id===t?'block':'none';
   });
   if(t==='manquants')renderList('miss');
   if(t==='doubles')renderList('dbl');
   if(t==='album')closeTeam();
+  if(t==='sync'){}
 }
 
 function renderSpecials(){
@@ -1439,6 +1631,106 @@ function copyShare(){
 
 // INIT
 renderSpecials();renderTeamGrid();updateStats();
+
+// ── SYNC / EXPORT / IMPORT ──────────────────────────────
+function exportCollection(){
+  const name=document.getElementById('export-name').value.trim()||'Inconnu';
+  const payload={
+    version:2,
+    owner:name,
+    date:new Date().toLocaleDateString('fr-CH'),
+    col:col,
+    edits:edits
+  };
+  const json=JSON.stringify(payload);
+  const b64=btoa(unescape(encodeURIComponent(json)));
+  const text=`PANINI2026:${b64}`;
+  document.getElementById('export-area').value=text;
+  document.getElementById('copy-export-btn').style.display='inline-block';
+}
+
+function copyExport(){
+  const a=document.getElementById('export-area');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(a.value).then(()=>{
+      const b=document.getElementById('copy-export-btn');
+      b.textContent='✅ Copié !';
+      setTimeout(()=>b.textContent='📋 Copier le code',2000);
+    });
+  }else{a.select();document.execCommand('copy');}
+}
+
+function parseImport(){
+  const raw=document.getElementById('import-area').value.trim();
+  if(!raw.startsWith('PANINI2026:')){
+    document.getElementById('import-result').innerHTML='<span style="color:#ef5350">❌ Code invalide. Assure-toi de coller le code complet.</span>';
+    return null;
+  }
+  try{
+    const b64=raw.replace('PANINI2026:','');
+    const json=decodeURIComponent(escape(atob(b64)));
+    return JSON.parse(json);
+  }catch(e){
+    document.getElementById('import-result').innerHTML='<span style="color:#ef5350">❌ Erreur de décodage. Code corrompu ?</span>';
+    return null;
+  }
+}
+
+function importPreview(){
+  const data=parseImport();
+  if(!data)return;
+  const owned=Object.values(data.col||{}).filter(v=>v>=1).length;
+  const dbl=Object.values(data.col||{}).filter(v=>v===2).length;
+  const miss=TOTAL-owned;
+  const pct=Math.round(owned/TOTAL*100);
+  document.getElementById('import-result').innerHTML=`
+    <div style="background:rgba(76,175,128,.1);border:1px solid #4caf8066;border-radius:8px;padding:12px">
+      <div style="color:#4caf80;font-weight:700;margin-bottom:6px">✅ Code valide — Collection de <strong>${data.owner||'?'}</strong> (${data.date||'?'})</div>
+      <div style="display:flex;gap:16px;font-size:12px">
+        <span class="stat-ok">✅ ${owned} possédés</span>
+        <span class="stat-miss">❌ ${miss} manquants</span>
+        <span class="stat-dbl">🔁 ${dbl} doubles</span>
+        <span style="color:#ffd700">📊 ${pct}%</span>
+      </div>
+    </div>`;
+}
+
+function importMerge(){
+  const data=parseImport();
+  if(!data)return;
+  // Merge: keep own + add theirs where we have nothing
+  const imported=data.col||{};
+  let added=0;
+  Object.entries(imported).forEach(([code,status])=>{
+    if(!col[code]&&status>0){col[code]=status;added++;}
+  });
+  save();updateStats();renderSpecials();renderTeamGrid();
+  document.getElementById('import-result').innerHTML=`<div style="color:#4caf80;font-weight:600">✅ Fusion terminée — ${added} stickers ajoutés à ta collection.</div>`;
+}
+
+function importReplace(){
+  if(!confirm('⚠️ Cela va REMPLACER toute ta collection par celle importée. Continuer ?'))return;
+  const data=parseImport();
+  if(!data)return;
+  col=data.col||{};
+  if(data.edits)edits=data.edits;
+  save();saveEdits();updateStats();renderSpecials();renderTeamGrid();
+  document.getElementById('import-result').innerHTML=`<div style="color:#ffa726;font-weight:600">✅ Collection remplacée par celle de ${data.owner||'?'}.</div>`;
+}
+
+function downloadHTML(){
+  // Inject current collection into a copy of the HTML with pre-loaded data
+  const html=document.documentElement.outerHTML;
+  const injection=`\n<script>try{localStorage.setItem('${KEY}',${JSON.stringify(JSON.stringify(col))});localStorage.setItem('${EDIT_KEY}',${JSON.stringify(JSON.stringify(edits))});}catch(e){}<\/script>\n`;
+  const modified=html.replace('</head>',injection+'</head>');
+  const blob=new Blob([modified],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='index.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
 </script>
-</body>
-</html>
+
+
+</div></body></html>
