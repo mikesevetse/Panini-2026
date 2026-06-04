@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panini FIFA World Cup 2026 — Ma Collection</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1520;color:#e8f4f8;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+#header{background:linear-gradient(135deg,#1a3a5c,#0d2440);border-bottom:2px solid #ffd700;padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+#header-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#header-title{flex:1}
+#header-title h1{font-size:17px;font-weight:800;color:#ffd700;letter-spacing:.5px}
+#header-title p{font-size:10px;color:#8bb8d4;letter-spacing:2px;text-transform:uppercase}
+#header-pct{text-align:right}
+#pct-num{font-size:26px;font-weight:900;color:#ffd700;line-height:1}
+#pct-sub{font-size:10px;color:#8bb8d4}
+#progress-bar{background:rgba(255,255,255,.1);border-radius:6px;height:7px;overflow:hidden;margin-bottom:10px}
+#progress-fill{height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00);border-radius:6px;transition:width .4s;width:0%}
+#stats-row{display:flex;gap:14px;font-size:12px;flex-wrap:wrap;margin-bottom:10px}
+.stat-ok{color:#4caf80}.stat-miss{color:#ef5350}.stat-dbl{color:#ffa726}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{padding:6px 12px;border-radius:20px;border:none;cursor:pointer;background:rgba(255,255,255,.08);color:#e8f4f8;font-size:12px;transition:all .2s}
+.tab.active{background:#ffd700;color:#0a0e1a;font-weight:700}
+#main{max-width:960px;margin:0 auto;padding:16px}
+#legend{display:flex;gap:10px;font-size:11px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.leg{padding:3px 8px;border-radius:5px}
+.leg-m{background:rgba(255,255,255,.07);color:#aaa}
+.leg-o{background:rgba(76,175,128,.25);color:#4caf80;border:1px solid #4caf80}
+.leg-d{background:rgba(255,167,38,.25);color:#ffa726;border:1px solid #ffa726}
+.sec-title{font-size:12px;color:#ffd700;text-transform:uppercase;letter-spacing:2px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+#team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.team-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;cursor:pointer;text-align:left;color:#e8f4f8;transition:all .2s;width:100%}
+.team-card:hover{background:rgba(255,255,255,.08);border-color:#ffd70088}
+.team-card.complete{background:rgba(76,175,128,.1);border-color:#4caf80}
+.team-flag{font-size:20px;margin-bottom:3px}
+.team-name{font-size:11px;font-weight:600;margin-bottom:5px;line-height:1.2}
+.team-pbar{background:rgba(255,255,255,.1);border-radius:3px;height:4px;overflow:hidden;margin-bottom:3px}
+.team-pfill{height:100%;background:#ffd700;border-radius:3px;transition:width .3s}
+.team-card.complete .team-pfill{background:#4caf80}
+.team-count{font-size:10px;color:#8bb8d4}
+.team-card.complete .team-count{color:#4caf80}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#aaa;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{filter:brightness(1.3)}
+.chip.owned{background:rgba(76,175,128,.25);border-color:#4caf80;color:#4caf80}
+.chip.double{background:rgba(255,167,38,.25);border-color:#ffa726;color:#ffa726}
+.chip.foil::after{content:'✨';font-size:9px;margin-left:2px}
+#team-detail{display:none}
+#back-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#e8f4f8;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:12px;margin-bottom:14px}
+#team-detail-title{font-size:18px;font-weight:700;color:#ffd700;margin-bottom:14px}
+#sticker-grid{display:flex;flex-wrap:wrap;gap:6px}
+.sticker-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 10px;cursor:pointer;transition:all .15s;width:138px}
+.sticker-card:hover{background:rgba(255,255,255,.08)}
+.sticker-card.owned{background:rgba(76,175,128,.18);border-color:#4caf80}
+.sticker-card.double{background:rgba(255,167,38,.18);border-color:#ffa726}
+.sc-code{font-size:10px;color:#ffd700;font-weight:700;margin-bottom:2px}
+.sc-name{font-size:11px;line-height:1.3}
+.sc-status{font-size:9px;margin-top:3px}
+.sticker-card.owned .sc-status{color:#4caf80}
+.sticker-card.double .sc-status{color:#ffa726}
+.edit-btn{display:block;margin-top:5px;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#8bb8d4;font-size:10px;cursor:pointer;width:100%;text-align:center}
+.edit-btn:hover{background:rgba(255,215,0,.15);border-color:#ffd700;color:#ffd700}
+#search-box{width:100%;padding:9px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#e8f4f8;font-size:13px;outline:none;margin-bottom:14px}
+.list-section{margin-bottom:16px}
+.list-team-label{font-size:12px;font-weight:600;color:#8bb8d4;margin-bottom:6px}
+.empty-msg{text-align:center;padding:40px;color:#8bb8d4;font-size:14px}
+#share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.share-btn{padding:8px 16px;border-radius:20px;border:1px solid;cursor:pointer;font-size:12px;font-weight:600;background:transparent}
+.share-btn.miss{border-color:#ef5350;color:#ef5350}.share-btn.miss:hover{background:rgba(239,83,80,.15)}
+.share-btn.dbl{border-color:#ffa726;color:#ffa726}.share-btn.dbl:hover{background:rgba(255,167,38,.15)}
+.share-btn.copy{border-color:#4caf80;color:#4caf80}.share-btn.copy:hover{background:rgba(76,175,128,.15)}
+#share-area{width:100%;min-height:220px;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#e8f4f8;font-size:12px;line-height:1.7;resize:vertical;margin-bottom:8px}
+#share-hint{font-size:11px;color:#8bb8d4}
+/* MODAL ÉDITION */
+#edit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center}
+#edit-overlay.open{display:flex}
+#edit-modal{background:#1a2a3e;border:1px solid #ffd70066;border-radius:16px;padding:24px;width:90%;max-width:380px;box-shadow:0 8px 40px rgba(0,0,0,.7)}
+#edit-modal h3{font-size:15px;color:#ffd700;margin-bottom:16px}
+.edit-field{margin-bottom:14px}
+.edit-field label{display:block;font-size:11px;color:#8bb8d4;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.edit-field input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e8f4f8;font-size:14px;outline:none}
+.edit-field input:focus{border-color:#ffd700}
+#edit-foil-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:#e8f4f8}
+#edit-foil{width:16px;height:16px;cursor:pointer;accent-color:#ffd700}
+#edit-btns{display:flex;gap:8px;justify-content:flex-end}
+.ebtn{padding:8px 18px;border-radius:20px;border:none;cursor:pointer;font-size:13px;font-weight:600}
+.ebtn-cancel{background:rgba(255,255,255,.1);color:#e8f4f8}
+.ebtn-save{background:#ffd700;color:#0a0e1a}
+.ebtn-reset{background:rgba(239,83,80,.2);color:#ef5350;border:1px solid #ef5350;margin-right:auto}
+.edit-hint{font-size:11px;color:#8bb8d4;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div id="header">
+  <div id="header-top">
+    <div style="font-size:28px">⚽</div>
+    <div id="header-title">
+      <h1>PANINI FIFA WORLD CUP 2026™</h1>
+      <p>United Edition — Gestionnaire de Collection</p>
+    </div>
+    <div id="header-pct">
+      <div id="pct-num">0%</div>
+      <div id="pct-sub">0 / 980</div>
+    </div>
+  </div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="stats-row">
+    <span class="stat-ok">✅ <span id="s-owned">0</span> possédés</span>
+    <span class="stat-miss">❌ <span id="s-miss">980</span> manquants</span>
+    <span class="stat-dbl">🔁 <span id="s-dbl">0</span> doubles</span>
+  </div>
+  <div id="tabs">
+    <button class="tab active" onclick="showTab('album',this)">📔 Album</button>
+    <button class="tab" id="tab-miss-btn" onclick="showTab('manquants',this)">❌ Manquants</button>
+    <button class="tab" id="tab-dbl-btn" onclick="showTab('doubles',this)">🔁 Doubles</button>
+    <button class="tab" onclick="showTab('partager',this)">📤 Partager</button>
+  </div>
+</div>
+
+<div id="main">
+  <div id="legend">
+    <span style="color:#888;font-size:11px">Cliquer pour changer :</span>
+    <span class="leg leg-m">□ Manquant</span>
+    <span class="leg leg-o">✓ Possédé</span>
+    <span class="leg leg-d">×2 En double</span>
+  </div>
+
+  <div id="tab-album">
+    <div id="div-specials" style="margin-bottom:20px">
+      <div class="sec-title">⭐ Stickers Spéciaux & FIFA Museum (20)</div>
+      <div class="chips" id="special-chips"></div>
+    </div>
+    <input type="search" id="search-box" placeholder="🔍 Rechercher une équipe..." oninput="filterTeams(this.value)">
+    <div id="team-grid"></div>
+    <div id="team-detail">
+      <button id="back-btn" onclick="closeTeam()">← Retour aux équipes</button>
+      <div id="team-detail-title"></div>
+      <div id="sticker-grid"></div>
+    </div>
+  </div>
+
+  <div id="tab-manquants" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <div class="sec-title" style="margin:0">❌ Manquants (<span id="miss-count">0</span>)</div>
+      <button class="share-btn miss" onclick="generateShare('miss')">📤 Partager cette liste</button>
+    </div>
+    <div id="miss-list"></div>
+  </div>
+
+  <div id="tab-doubles" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <div class="sec-title" style="margin:0">🔁 Doubles (<span id="dbl-count">0</span>)</div>
+      <button class="share-btn dbl" onclick="generateShare('dbl')">📤 Partager cette liste</button>
+    </div>
+    <div id="dbl-list"></div>
+  </div>
+
+  <div id="tab-partager" style="display:none">
+    <div class="sec-title">📤 Partager ma liste</div>
+    <div id="share-btns">
+      <button class="share-btn miss" onclick="generateShare('miss')">❌ Générer liste manquants</button>
+      <button class="share-btn dbl" onclick="generateShare('dbl')">🔁 Générer liste doubles</button>
+      <button class="share-btn copy" id="copy-btn" onclick="copyShare()" style="display:none">📋 Copier</button>
+    </div>
+    <textarea id="share-area" readonly placeholder="Clique sur un bouton ci-dessus pour générer ta liste..."></textarea>
+    <div id="share-hint">Colle ce texte dans WhatsApp, Telegram ou SMS pour échanger tes stickers !</div>
+  </div>
+</div>
+
+<!-- MODAL ÉDITION STICKER -->
+<div id="edit-overlay" onclick="closeEditModal(event)">
+  <div id="edit-modal">
+    <h3>✏️ Modifier ce sticker</h3>
+    <p class="edit-hint">Modification locale, sauvegardée sur cet appareil uniquement.</p>
+    <div class="edit-field">
+      <label>Numéro / Code</label>
+      <input id="edit-code" type="text" placeholder="ex: POR15">
+    </div>
+    <div class="edit-field">
+      <label>Nom du joueur</label>
+      <input id="edit-name" type="text" placeholder="ex: Cristiano Ronaldo">
+    </div>
+    <div id="edit-foil-row">
+      <input type="checkbox" id="edit-foil">
+      <label for="edit-foil">Sticker Foil ✨</label>
+    </div>
+    <div id="edit-btns">
+      <button class="ebtn ebtn-reset" onclick="resetEditSticker()">↩ Original</button>
+      <button class="ebtn ebtn-cancel" onclick="closeEditModal()">Annuler</button>
+      <button class="ebtn ebtn-save" onclick="saveEditSticker()">✓ Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// CHECKLIST OFFICIELLE 980 STICKERS
+// Code|Nom|Équipe|foil
+// ═══════════════════════════════════
+const RAW=`00|We Are Panini|Spéciaux|foil
+FWC1|Official Emblem|Spéciaux|foil
+FWC2|Official Emblem (2)|Spéciaux|foil
+FWC3|Official Mascots|Spéciaux|foil
+FWC4|Official Slogan|Spéciaux|foil
+FWC5|Official Ball|Spéciaux|foil
+FWC6|Canada — Host Cities|Spéciaux|foil
+FWC7|Mexico — Host Cities|Spéciaux|foil
+FWC8|USA — Host Cities|Spéciaux|foil
+MUS1|FIFA Museum — Uruguay 1930|FIFA Museum|foil
+MUS2|FIFA Museum — Italy 1934|FIFA Museum|foil
+MUS3|FIFA Museum — Italy 1938|FIFA Museum|foil
+MUS4|FIFA Museum — Brazil 1950|FIFA Museum|foil
+MUS5|FIFA Museum — W.Germany 1954|FIFA Museum|foil
+MUS6|FIFA Museum — Brazil 1958|FIFA Museum|foil
+MUS7|FIFA Museum — Brazil 1962|FIFA Museum|foil
+MUS8|FIFA Museum — England 1966|FIFA Museum|foil
+MUS9|FIFA Museum — Brazil 1970|FIFA Museum|foil
+MUS10|FIFA Museum — W.Germany 1974|FIFA Museum|foil
+MUS11|FIFA Museum — Argentina 1978|FIFA Museum|foil
+MEX1|Écusson Mexico|Mexico|foil
+MEX2|Luis Malagón|Mexico|
+MEX3|Johan Vasquez|Mexico|
+MEX4|Jorge Sánchez|Mexico|
+MEX5|Cesar Montes|Mexico|
+MEX6|Jesus Gallardo|Mexico|
+MEX7|Israel Reyes|Mexico|
+MEX8|Diego Lainez|Mexico|
+MEX9|Carlos Rodriguez|Mexico|
+MEX10|Edson Alvarez|Mexico|
+MEX11|Orbelin Pineda|Mexico|
+MEX12|Marcel Ruiz|Mexico|
+MEX13|Photo d'équipe|Mexico|
+MEX14|Érick Sánchez|Mexico|
+MEX15|Hirving Lozano|Mexico|
+MEX16|Santiago Giménez|Mexico|
+MEX17|Raúl Jiménez|Mexico|
+MEX18|Alexis Vega|Mexico|
+MEX19|Roberto Alvarado|Mexico|
+MEX20|Cesar Huerta|Mexico|
+RSA1|Écusson Afrique du Sud|Afrique du Sud|foil
+RSA2|Ronwen Williams|Afrique du Sud|
+RSA3|Sipho Chaine|Afrique du Sud|
+RSA4|Aubrey Modiba|Afrique du Sud|
+RSA5|Samukele Kabini|Afrique du Sud|
+RSA6|Mbekezeli Mbokazi|Afrique du Sud|
+RSA7|Khulumani Ndamane|Afrique du Sud|
+RSA8|Siyabonga Ngezana|Afrique du Sud|
+RSA9|Khuliso Mudau|Afrique du Sud|
+RSA10|Nkosinathi Sibisi|Afrique du Sud|
+RSA11|Teboho Mokoena|Afrique du Sud|
+RSA12|Thalente Mbatha|Afrique du Sud|
+RSA13|Photo d'équipe|Afrique du Sud|
+RSA14|Bathasi Aubaas|Afrique du Sud|
+RSA15|Yaya Sithole|Afrique du Sud|
+RSA16|Sipho Mbule|Afrique du Sud|
+RSA17|Lyle Foster|Afrique du Sud|
+RSA18|Iqraam Rayners|Afrique du Sud|
+RSA19|Mohau Nkota|Afrique du Sud|
+RSA20|Oswin Appollis|Afrique du Sud|
+KOR1|Écusson Corée du Sud|Corée du Sud|foil
+KOR2|Hyeon-woo Jo|Corée du Sud|
+KOR3|Seung-Gyu Kim|Corée du Sud|
+KOR4|Min-jae Kim|Corée du Sud|
+KOR5|Yu-min Cho|Corée du Sud|
+KOR6|Young-woo Seol|Corée du Sud|
+KOR7|Han-beom Lee|Corée du Sud|
+KOR8|Tae-seok Lee|Corée du Sud|
+KOR9|Myung-jae Lee|Corée du Sud|
+KOR10|Jae-sung Lee|Corée du Sud|
+KOR11|In-beom Hwang|Corée du Sud|
+KOR12|Kang-in Lee|Corée du Sud|
+KOR13|Photo d'équipe|Corée du Sud|
+KOR14|Seung-ho Paik|Corée du Sud|
+KOR15|Jens Castrop|Corée du Sud|
+KOR16|Dongg-yeong Lee|Corée du Sud|
+KOR17|Gue-sung Cho|Corée du Sud|
+KOR18|Heung-min Son|Corée du Sud|
+KOR19|Hee-chan Hwang|Corée du Sud|
+KOR20|Hyeon-Gyu Oh|Corée du Sud|
+CZE1|Écusson Tchéquie|Tchéquie|foil
+CZE2|Matej Kovar|Tchéquie|
+CZE3|Jindrich Stanek|Tchéquie|
+CZE4|Ladislav Krejci|Tchéquie|
+CZE5|Vladimir Coufal|Tchéquie|
+CZE6|Jaroslav Zeleny|Tchéquie|
+CZE7|Tomas Holes|Tchéquie|
+CZE8|David Zima|Tchéquie|
+CZE9|Michal Sadilek|Tchéquie|
+CZE10|Lukas Provod|Tchéquie|
+CZE11|Lukas Cerv|Tchéquie|
+CZE12|Tomas Soucek|Tchéquie|
+CZE13|Photo d'équipe|Tchéquie|
+CZE14|Pavel Sulc|Tchéquie|
+CZE15|Matej Vydra|Tchéquie|
+CZE16|Vasil Kusej|Tchéquie|
+CZE17|Tomas Chory|Tchéquie|
+CZE18|Vaclav Cerny|Tchéquie|
+CZE19|Adam Hlozek|Tchéquie|
+CZE20|Patrik Schick|Tchéquie|
+CAN1|Écusson Canada|Canada|foil
+CAN2|Dayne St.Clair|Canada|
+CAN3|Alphonso Davies|Canada|
+CAN4|Alistair Johnston|Canada|
+CAN5|Samuel Adekugbe|Canada|
+CAN6|Riche Larvea|Canada|
+CAN7|Derek Cornelius|Canada|
+CAN8|Moïse Bombito|Canada|
+CAN9|Kamal Miller|Canada|
+CAN10|Stephen Eustáquio|Canada|
+CAN11|Ismaël Koné|Canada|
+CAN12|Jonathan Osorio|Canada|
+CAN13|Photo d'équipe|Canada|
+CAN14|Jacob Shaffelburg|Canada|
+CAN15|Mathieu Choinière|Canada|
+CAN16|Niko Sigur|Canada|
+CAN17|Tajon Buchanan|Canada|
+CAN18|Liam Millar|Canada|
+CAN19|Cyle Larin|Canada|
+CAN20|Jonathan David|Canada|
+BIH1|Écusson Bosnie-Herzégovine|Bosnie-Herzégovine|foil
+BIH2|Nikola Vasilj|Bosnie-Herzégovine|
+BIH3|Amer Dedic|Bosnie-Herzégovine|
+BIH4|Sead Kolasinac|Bosnie-Herzégovine|
+BIH5|Tarik Muharemovic|Bosnie-Herzégovine|
+BIH6|Nihad Mujakic|Bosnie-Herzégovine|
+BIH7|Nikola Katic|Bosnie-Herzégovine|
+BIH8|Amir Hadziahmetovic|Bosnie-Herzégovine|
+BIH9|Benjamin Tahirovic|Bosnie-Herzégovine|
+BIH10|Armin Gigovic|Bosnie-Herzégovine|
+BIH11|Ivan Sunjic|Bosnie-Herzégovine|
+BIH12|Ivan Basic|Bosnie-Herzégovine|
+BIH13|Photo d'équipe|Bosnie-Herzégovine|
+BIH14|Dzenis Burnic|Bosnie-Herzégovine|
+BIH15|Esmir Bajraktarevic|Bosnie-Herzégovine|
+BIH16|Amar Memic|Bosnie-Herzégovine|
+BIH17|Ermedin Demirovic|Bosnie-Herzégovine|
+BIH18|Edin Dzeko|Bosnie-Herzégovine|
+BIH19|Samed Bazdar|Bosnie-Herzégovine|
+BIH20|Haris Tabakovic|Bosnie-Herzégovine|
+QAT1|Écusson Qatar|Qatar|foil
+QAT2|Meshaal Barsham|Qatar|
+QAT3|Sultan Albrake|Qatar|
+QAT4|Lucas Mendes|Qatar|
+QAT5|Homam Ahmed|Qatar|
+QAT6|Boualem Khoukhi|Qatar|
+QAT7|Pedro Miguel|Qatar|
+QAT8|Tarek Salman|Qatar|
+QAT9|Mohamed Al-Mannai|Qatar|
+QAT10|Karim Boudiaf|Qatar|
+QAT11|Assim Madibo|Qatar|
+QAT12|Ahmed Fatehi|Qatar|
+QAT13|Photo d'équipe|Qatar|
+QAT14|Mohammed Waad|Qatar|
+QAT15|Abdulaziz Hatem|Qatar|
+QAT16|Hassan Al-Haydos|Qatar|
+QAT17|Edmilson Junior|Qatar|
+QAT18|Akram Hassan Afif|Qatar|
+QAT19|Ahmed Al Ganehi|Qatar|
+QAT20|Almoez Ali|Qatar|
+SUI1|Écusson Suisse|Suisse|foil
+SUI2|Gregor Kobel|Suisse|
+SUI3|Yvon Mvogo|Suisse|
+SUI4|Manuel Akanji|Suisse|
+SUI5|Ricardo Rodriguez|Suisse|
+SUI6|Nico Elvedi|Suisse|
+SUI7|Aurèle Amenda|Suisse|
+SUI8|Silvan Widmer|Suisse|
+SUI9|Granit Xhaka|Suisse|
+SUI10|Denis Zakaria|Suisse|
+SUI11|Remo Freuler|Suisse|
+SUI12|Fabian Rieder|Suisse|
+SUI13|Photo d'équipe|Suisse|
+SUI14|Ardon Jashari|Suisse|
+SUI15|Johan Manzambi|Suisse|
+SUI16|Michel Aebischer|Suisse|
+SUI17|Breel Embolo|Suisse|
+SUI18|Ruben Vargas|Suisse|
+SUI19|Dan Ndoye|Suisse|
+SUI20|Zeki Amdouni|Suisse|
+BRA1|Écusson Brésil|Brésil|foil
+BRA2|Alisson|Brésil|
+BRA3|Bento|Brésil|
+BRA4|Marquinhos|Brésil|
+BRA5|Éder Militão|Brésil|
+BRA6|Gabriel Magalhães|Brésil|
+BRA7|Danilo|Brésil|
+BRA8|Wesley|Brésil|
+BRA9|Lucas Paquetá|Brésil|
+BRA10|Casemiro|Brésil|
+BRA11|Bruno Guimarães|Brésil|
+BRA12|Luiz Henrique|Brésil|
+BRA13|Photo d'équipe|Brésil|
+BRA14|Vinicius Júnior|Brésil|
+BRA15|Rodrygo|Brésil|
+BRA16|João Pedro|Brésil|
+BRA17|Matheus Cunha|Brésil|
+BRA18|Gabriel Martinelli|Brésil|
+BRA19|Raphinha|Brésil|
+BRA20|Estévão|Brésil|
+MAR1|Écusson Maroc|Maroc|foil
+MAR2|Yassine Bounou|Maroc|
+MAR3|Munir El Kajoui|Maroc|
+MAR4|Achraf Hakimi|Maroc|
+MAR5|Noussair Mazraoui|Maroc|
+MAR6|Nayef Aguerd|Maroc|
+MAR7|Roman Saiss|Maroc|
+MAR8|Jawad El Yamio|Maroc|
+MAR9|Adam Masina|Maroc|
+MAR10|Sofyan Amrabat|Maroc|
+MAR11|Azzedine Ounahi|Maroc|
+MAR12|Eliesse Ben Seghir|Maroc|
+MAR13|Photo d'équipe|Maroc|
+MAR14|Bilal El Khannouss|Maroc|
+MAR15|Ismael Saibari|Maroc|
+MAR16|Youssef En-Nesyri|Maroc|
+MAR17|Abde Ezzalzouli|Maroc|
+MAR18|Soufiane Rahimi|Maroc|
+MAR19|Brahim Diaz|Maroc|
+MAR20|Ayoub El Kaabi|Maroc|
+HAI1|Écusson Haïti|Haïti|foil
+HAI2|Johny Placide|Haïti|
+HAI3|Carlens Arcus|Haïti|
+HAI4|Martin Expérience|Haïti|
+HAI5|Jean-Kevin Duverne|Haïti|
+HAI6|Ricardo Adé|Haïti|
+HAI7|Duke Lacroix|Haïti|
+HAI8|Garven Metusala|Haïti|
+HAI9|Hannes Delcroix|Haïti|
+HAI10|Leverton Pierre|Haïti|
+HAI11|Danley Jean Jacques|Haïti|
+HAI12|Jean-Ricner Bellegarde|Haïti|
+HAI13|Photo d'équipe|Haïti|
+HAI14|Christopher Attys|Haïti|
+HAI15|Derrick Etienne Jr|Haïti|
+HAI16|Josue Casimir|Haïti|
+HAI17|Ruben Providence|Haïti|
+HAI18|Duckens Nazon|Haïti|
+HAI19|Louicius Deedson|Haïti|
+HAI20|Frantzdy Pierrot|Haïti|
+SCO1|Écusson Écosse|Écosse|foil
+SCO2|Angus Gunn|Écosse|
+SCO3|Jack Hendry|Écosse|
+SCO4|Kieran Tierney|Écosse|
+SCO5|Aaron Hickey|Écosse|
+SCO6|Andrew Robertson|Écosse|
+SCO7|Scott McKenna|Écosse|
+SCO8|John Souttar|Écosse|
+SCO9|Anthony Ralston|Écosse|
+SCO10|Grant Hanley|Écosse|
+SCO11|Scott McTominay|Écosse|
+SCO12|Billy Gilmour|Écosse|
+SCO13|Photo d'équipe|Écosse|
+SCO14|Lewis Ferguson|Écosse|
+SCO15|Ryan Christie|Écosse|
+SCO16|Kenny McLean|Écosse|
+SCO17|John McGinn|Écosse|
+SCO18|Lyndon Dykes|Écosse|
+SCO19|Che Adams|Écosse|
+SCO20|Ben Gannon-Doak|Écosse|
+USA1|Écusson États-Unis|États-Unis|foil
+USA2|Matt Freese|États-Unis|
+USA3|Chris Richards|États-Unis|
+USA4|Tim Ream|États-Unis|
+USA5|Mark McKenzie|États-Unis|
+USA6|Alex Freeman|États-Unis|
+USA7|Antonee Robinson|États-Unis|
+USA8|Tyler Adams|États-Unis|
+USA9|Tanner Tessmann|États-Unis|
+USA10|Weston McKennie|États-Unis|
+USA11|Christian Roldan|États-Unis|
+USA12|Timothy Weah|États-Unis|
+USA13|Photo d'équipe|États-Unis|
+USA14|Diego Luna|États-Unis|
+USA15|Malik Tillman|États-Unis|
+USA16|Christian Pulisic|États-Unis|
+USA17|Brenden Aaronson|États-Unis|
+USA18|Ricardo Pepi|États-Unis|
+USA19|Haji Wright|États-Unis|
+USA20|Folarin Balogun|États-Unis|
+PAR1|Écusson Paraguay|Paraguay|foil
+PAR2|Roberto Fernandez|Paraguay|
+PAR3|Orlando Gill|Paraguay|
+PAR4|Gustavo Gomez|Paraguay|
+PAR5|Fabián Balbuena|Paraguay|
+PAR6|Juan José Cáceres|Paraguay|
+PAR7|Omar Alderete|Paraguay|
+PAR8|Junior Alonso|Paraguay|
+PAR9|Mathías Villasanti|Paraguay|
+PAR10|Diego Gomez|Paraguay|
+PAR11|Damián Bobadilla|Paraguay|
+PAR12|Andres Cubas|Paraguay|
+PAR13|Photo d'équipe|Paraguay|
+PAR14|Matias Galarza Fonda|Paraguay|
+PAR15|Julio Enciso|Paraguay|
+PAR16|Alejandro Romero Gamarra|Paraguay|
+PAR17|Miguel Almirón|Paraguay|
+PAR18|Ramon Sosa|Paraguay|
+PAR19|Angel Romero|Paraguay|
+PAR20|Antonio Sanabria|Paraguay|
+AUS1|Écusson Australie|Australie|foil
+AUS2|Mathew Ryan|Australie|
+AUS3|Joe Gauci|Australie|
+AUS4|Harry Souttar|Australie|
+AUS5|Alessandro Circati|Australie|
+AUS6|Jordan Bos|Australie|
+AUS7|Aziz Behich|Australie|
+AUS8|Cameron Burgess|Australie|
+AUS9|Lewis Miller|Australie|
+AUS10|Milos Degenek|Australie|
+AUS11|Jackson Irvine|Australie|
+AUS12|Riley McGree|Australie|
+AUS13|Photo d'équipe|Australie|
+AUS14|Aiden O'Neill|Australie|
+AUS15|Connor Metcalfe|Australie|
+AUS16|Patrick Yazbek|Australie|
+AUS17|Craig Goodwin|Australie|
+AUS18|Kusini Vengi|Australie|
+AUS19|Nestory Irankunda|Australie|
+AUS20|Mohamed Touré|Australie|
+TUR1|Écusson Turquie|Turquie|foil
+TUR2|Ugurcan Cakir|Turquie|
+TUR3|Mert Muldur|Turquie|
+TUR4|Zeki Celik|Turquie|
+TUR5|Abdulkerim Bardakci|Turquie|
+TUR6|Caglar Soyuncu|Turquie|
+TUR7|Merih Demiral|Turquie|
+TUR8|Ferdi Kadioglu|Turquie|
+TUR9|Kaan Ayhan|Turquie|
+TUR10|Ismail Yuksek|Turquie|
+TUR11|Hakan Calhanoglu|Turquie|
+TUR12|Orkun Kokcu|Turquie|
+TUR13|Photo d'équipe|Turquie|
+TUR14|Arda Guler|Turquie|
+TUR15|Irfan Can Kahveci|Turquie|
+TUR16|Yunus Akgun|Turquie|
+TUR17|Can Uzun|Turquie|
+TUR18|Baris Alper Yilmaz|Turquie|
+TUR19|Kerem Akturkoglu|Turquie|
+TUR20|Kenan Yildiz|Turquie|
+GER1|Écusson Allemagne|Allemagne|foil
+GER2|Marc-André ter Stegen|Allemagne|
+GER3|Jonathan Tah|Allemagne|
+GER4|David Raum|Allemagne|
+GER5|Nico Schlotterbeck|Allemagne|
+GER6|Antonio Rüdiger|Allemagne|
+GER7|Waldemar Anton|Allemagne|
+GER8|Ridle Baku|Allemagne|
+GER9|Maximilian Mittelstadt|Allemagne|
+GER10|Joshua Kimmich|Allemagne|
+GER11|Florian Wirtz|Allemagne|
+GER12|Felix Nmecha|Allemagne|
+GER13|Photo d'équipe|Allemagne|
+GER14|Leon Goretzka|Allemagne|
+GER15|Jamal Musiala|Allemagne|
+GER16|Serge Gnabry|Allemagne|
+GER17|Kai Havertz|Allemagne|
+GER18|Leroy Sane|Allemagne|
+GER19|Karim Adeyemi|Allemagne|
+GER20|Nick Woltemade|Allemagne|
+CUW1|Écusson Curaçao|Curaçao|foil
+CUW2|Eloy Room|Curaçao|
+CUW3|Armando Obispo|Curaçao|
+CUW4|Sherel Floranus|Curaçao|
+CUW5|Jurien Gaari|Curaçao|
+CUW6|Joshua Brenet|Curaçao|
+CUW7|Roshon Van Eijma|Curaçao|
+CUW8|Shurandy Sambo|Curaçao|
+CUW9|Livano Comenencia|Curaçao|
+CUW10|Godfried Roemeratoe|Curaçao|
+CUW11|Juninho Bacuna|Curaçao|
+CUW12|Leandro Bacuna|Curaçao|
+CUW13|Photo d'équipe|Curaçao|
+CUW14|Tahith Chong|Curaçao|
+CUW15|Kenji Gorre|Curaçao|
+CUW16|Jearl Margaritha|Curaçao|
+CUW17|Jurgen Locadia|Curaçao|
+CUW18|Jeremy Antonisse|Curaçao|
+CUW19|Gervane Kastaneer|Curaçao|
+CUW20|Sontje Hansen|Curaçao|
+CIV1|Écusson Côte d'Ivoire|Côte d'Ivoire|foil
+CIV2|Yahia Fofana|Côte d'Ivoire|
+CIV3|Ghislain Konan|Côte d'Ivoire|
+CIV4|Wilfried Singo|Côte d'Ivoire|
+CIV5|Odilon Kossounou|Côte d'Ivoire|
+CIV6|Evan Ndicka|Côte d'Ivoire|
+CIV7|Willy Boly|Côte d'Ivoire|
+CIV8|Emmanuel Agbadou|Côte d'Ivoire|
+CIV9|Ousmane Diomande|Côte d'Ivoire|
+CIV10|Franck Kessie|Côte d'Ivoire|
+CIV11|Seko Fofana|Côte d'Ivoire|
+CIV12|Ibrahim Sangare|Côte d'Ivoire|
+CIV13|Photo d'équipe|Côte d'Ivoire|
+CIV14|Jean-Philippe Gbamin|Côte d'Ivoire|
+CIV15|Amad Diallo|Côte d'Ivoire|
+CIV16|Sébastien Haller|Côte d'Ivoire|
+CIV17|Simon Adingra|Côte d'Ivoire|
+CIV18|Yan Diomande|Côte d'Ivoire|
+CIV19|Evann Guessand|Côte d'Ivoire|
+CIV20|Oumar Diakite|Côte d'Ivoire|
+ECU1|Écusson Équateur|Équateur|foil
+ECU2|Hernán Galíndez|Équateur|
+ECU3|Gonzalo Valle|Équateur|
+ECU4|Piero Hincapié|Équateur|
+ECU5|Pervis Estupiñán|Équateur|
+ECU6|Willian Pacho|Équateur|
+ECU7|Ángelo Preciado|Équateur|
+ECU8|Joel Ordóñez|Équateur|
+ECU9|Moises Caicedo|Équateur|
+ECU10|Alan Franco|Équateur|
+ECU11|Kendry Paez|Équateur|
+ECU12|Pedro Vite|Équateur|
+ECU13|Photo d'équipe|Équateur|
+ECU14|John Veboah|Équateur|
+ECU15|Leonardo Campana|Équateur|
+ECU16|Gonzalo Plata|Équateur|
+ECU17|Nilson Angulo|Équateur|
+ECU18|Alan Minda|Équateur|
+ECU19|Kevin Rodriguez|Équateur|
+ECU20|Enner Valencia|Équateur|
+NED1|Écusson Pays-Bas|Pays-Bas|foil
+NED2|Bart Verbruggen|Pays-Bas|
+NED3|Virgil van Dijk|Pays-Bas|
+NED4|Micky van de Ven|Pays-Bas|
+NED5|Jurrien Timber|Pays-Bas|
+NED6|Denzel Dumfries|Pays-Bas|
+NED7|Nathan Aké|Pays-Bas|
+NED8|Jeremie Frimpong|Pays-Bas|
+NED9|Jan Paul van Hecke|Pays-Bas|
+NED10|Tijjani Reijnders|Pays-Bas|
+NED11|Ryan Gravenberch|Pays-Bas|
+NED12|Teun Koopmeiners|Pays-Bas|
+NED13|Photo d'équipe|Pays-Bas|
+NED14|Frenkie de Jong|Pays-Bas|
+NED15|Xavi Simons|Pays-Bas|
+NED16|Justin Kluivert|Pays-Bas|
+NED17|Memphis Depay|Pays-Bas|
+NED18|Donyell Malen|Pays-Bas|
+NED19|Wout Weghorst|Pays-Bas|
+NED20|Cody Gakpo|Pays-Bas|
+JPN1|Écusson Japon|Japon|foil
+JPN2|Zion Suzuki|Japon|
+JPN3|Henry Heroki Mochizuki|Japon|
+JPN4|Ayumu Seko|Japon|
+JPN5|Junnosuke Suzuki|Japon|
+JPN6|Shogo Taniguchi|Japon|
+JPN7|Tsuyoshi Watanabe|Japon|
+JPN8|Kaishu Sano|Japon|
+JPN9|Yuki Soma|Japon|
+JPN10|Ao Tanaka|Japon|
+JPN11|Daichi Kamada|Japon|
+JPN12|Takefusa Kubo|Japon|
+JPN13|Photo d'équipe|Japon|
+JPN14|Ritsu Doan|Japon|
+JPN15|Keito Nakamura|Japon|
+JPN16|Takumi Minamino|Japon|
+JPN17|Shuto Machino|Japon|
+JPN18|Junya Ito|Japon|
+JPN19|Koki Ogawa|Japon|
+JPN20|Ayase Ueda|Japon|
+SWE1|Écusson Suède|Suède|foil
+SWE2|Victor Johansson|Suède|
+SWE3|Isak Hien|Suède|
+SWE4|Gabriel Gudmundsson|Suède|
+SWE5|Emil Holm|Suède|
+SWE6|Victor Nilsson Lindelöf|Suède|
+SWE7|Gustaf Lagerbielke|Suède|
+SWE8|Lucas Bergvall|Suède|
+SWE9|Hugo Larsson|Suède|
+SWE10|Dejan Kulusevski|Suède|
+SWE11|Viktor Gyökeres|Suède|
+SWE12|Mattias Svanberg|Suède|
+SWE13|Photo d'équipe|Suède|
+SWE14|Jesper Karlsson|Suède|
+SWE15|Anthony Elanga|Suède|
+SWE16|Samuel Dahl|Suède|
+SWE17|Oscar Linnér|Suède|
+SWE18|Alexander Isak|Suède|
+SWE19|Robin Quaison|Suède|
+SWE20|Emil Forsberg|Suède|
+TUN1|Écusson Tunisie|Tunisie|foil
+TUN2|Aymen Dahmen|Tunisie|
+TUN3|Farouk Ben Mustapha|Tunisie|
+TUN4|Montassar Talbi|Tunisie|
+TUN5|Yassine Meriah|Tunisie|
+TUN6|Nader Ghandri|Tunisie|
+TUN7|Ali Maaloul|Tunisie|
+TUN8|Dylan Bronn|Tunisie|
+TUN9|Hannibal Mejbri|Tunisie|
+TUN10|Anis Slimane|Tunisie|
+TUN11|Anis Ben Slimane|Tunisie|
+TUN12|Ellyes Skhiri|Tunisie|
+TUN13|Photo d'équipe|Tunisie|
+TUN14|Ferjani Sassi|Tunisie|
+TUN15|Wahbi Khazri|Tunisie|
+TUN16|Wissem Ben Yedder|Tunisie|
+TUN17|Seifeddine Jaziri|Tunisie|
+TUN18|Sayfeddine Bouia|Tunisie|
+TUN19|Naim Sliti|Tunisie|
+TUN20|Issam Jebali|Tunisie|
+BEL1|Écusson Belgique|Belgique|foil
+BEL2|Koen Casteels|Belgique|
+BEL3|Matz Sels|Belgique|
+BEL4|Timothy Castagne|Belgique|
+BEL5|Wout Faes|Belgique|
+BEL6|Jan Vertonghen|Belgique|
+BEL7|Arthur Theate|Belgique|
+BEL8|Thomas Meunier|Belgique|
+BEL9|Axel Witsel|Belgique|
+BEL10|Youri Tielemans|Belgique|
+BEL11|Amadou Onana|Belgique|
+BEL12|Alexis Saelemaekers|Belgique|
+BEL13|Photo d'équipe|Belgique|
+BEL14|Kevin De Bruyne|Belgique|
+BEL15|Charles De Ketelaere|Belgique|
+BEL16|Dodi Lukebakio|Belgique|
+BEL17|Romelu Lukaku|Belgique|
+BEL18|Leandro Trossard|Belgique|
+BEL19|Lois Openda|Belgique|
+BEL20|Jeremy Doku|Belgique|
+EGY1|Écusson Égypte|Égypte|foil
+EGY2|Mohamed El-Shenawy|Égypte|
+EGY3|Mohamed AbouGabal|Égypte|
+EGY4|Ahmed Hegazi|Égypte|
+EGY5|Omar Kamal|Égypte|
+EGY6|Mahmoud Hamdi|Égypte|
+EGY7|Mohamed Abdel Shafy|Égypte|
+EGY8|Akram Tawfik|Égypte|
+EGY9|Amr El-Sulaya|Égypte|
+EGY10|Tarek Hamed|Égypte|
+EGY11|Mahmoud Hassan|Égypte|
+EGY12|Mostafa Mohamed|Égypte|
+EGY13|Photo d'équipe|Égypte|
+EGY14|Mohamed Salah|Égypte|
+EGY15|Omar Marmoush|Égypte|
+EGY16|Amr Warda|Égypte|
+EGY17|Ramadan Sobhi|Égypte|
+EGY18|Emad Beshir|Égypte|
+EGY19|Taher Mohamed Taher|Égypte|
+EGY20|Zizo|Égypte|
+IRA1|Écusson Iran|Iran|foil
+IRA2|Alireza Beiranvand|Iran|
+IRA3|Hossein Hosseini|Iran|
+IRA4|Shoja Khalilzadeh|Iran|
+IRA5|Majid Hosseini|Iran|
+IRA6|Roozbeh Cheshmi|Iran|
+IRA7|Mohammad Mohammadi|Iran|
+IRA8|Ehsan Hajsafi|Iran|
+IRA9|Milad Mohammadi|Iran|
+IRA10|Saeid Ezatolahi|Iran|
+IRA11|Ahmad Nourollahi|Iran|
+IRA12|Saman Ghoddos|Iran|
+IRA13|Photo d'équipe|Iran|
+IRA14|Vahid Amiri|Iran|
+IRA15|Ali Gholizadeh|Iran|
+IRA16|Mehdi Taremi|Iran|
+IRA17|Sardar Azmoun|Iran|
+IRA18|Karim Ansarifard|Iran|
+IRA19|Allahyar Sayyadmanesh|Iran|
+IRA20|Ramin Rezaeian|Iran|
+NZL1|Écusson Nouvelle-Zélande|Nouvelle-Zélande|foil
+NZL2|Oli Sail|Nouvelle-Zélande|
+NZL3|Finn Surman|Nouvelle-Zélande|
+NZL4|Michael Boxall|Nouvelle-Zélande|
+NZL5|Nando Pijnaker|Nouvelle-Zélande|
+NZL6|Tommy Smith|Nouvelle-Zélande|
+NZL7|Tim Payne|Nouvelle-Zélande|
+NZL8|Liberato Cacace|Nouvelle-Zélande|
+NZL9|Joe Bell|Nouvelle-Zélande|
+NZL10|Callum McCowatt|Nouvelle-Zélande|
+NZL11|Sarpreet Singh|Nouvelle-Zélande|
+NZL12|Ryan Thomas|Nouvelle-Zélande|
+NZL13|Photo d'équipe|Nouvelle-Zélande|
+NZL14|Matthew Garbett|Nouvelle-Zélande|
+NZL15|Marko Stamenić|Nouvelle-Zélande|
+NZL16|Ben Old|Nouvelle-Zélande|
+NZL17|Chris Wood|Nouvelle-Zélande|
+NZL18|Elijah Just|Nouvelle-Zélande|
+NZL19|Callum McCowatt|Nouvelle-Zélande|
+NZL20|Kosta Barbarouses|Nouvelle-Zélande|
+SAU1|Écusson Arabie Saoudite|Arabie Saoudite|foil
+SAU2|Mohammed Al-Owais|Arabie Saoudite|
+SAU3|Nawaf Al-Aqidi|Arabie Saoudite|
+SAU4|Sultan Al-Ghannam|Arabie Saoudite|
+SAU5|Ali Al-Bulaihi|Arabie Saoudite|
+SAU6|Abdulelah Al-Amri|Arabie Saoudite|
+SAU7|Saud Abdulhamid|Arabie Saoudite|
+SAU8|Yasir Al-Shahrani|Arabie Saoudite|
+SAU9|Abdulellah Al-Malki|Arabie Saoudite|
+SAU10|Mohammed Kanno|Arabie Saoudite|
+SAU11|Hatan Bahbir|Arabie Saoudite|
+SAU12|Riyadh Sharahili|Arabie Saoudite|
+SAU13|Photo d'équipe|Arabie Saoudite|
+SAU14|Sami Al-Najei|Arabie Saoudite|
+SAU15|Abdullah Radif|Arabie Saoudite|
+SAU16|Saleh Al-Shehri|Arabie Saoudite|
+SAU17|Fahad Al-Muwallad|Arabie Saoudite|
+SAU18|Salem Al-Dawsari|Arabie Saoudite|
+SAU19|Mohamed Al-Buraikan|Arabie Saoudite|
+SAU20|Firas Al-Buraikan|Arabie Saoudite|
+SEN1|Écusson Sénégal|Sénégal|foil
+SEN2|Edouard Mendy|Sénégal|
+SEN3|Seny Dieng|Sénégal|
+SEN4|Kalidou Koulibaly|Sénégal|
+SEN5|Abdou Diallo|Sénégal|
+SEN6|Youssouf Sabaly|Sénégal|
+SEN7|Formose Mendy|Sénégal|
+SEN8|Ismail Jakobs|Sénégal|
+SEN9|Nampalys Mendy|Sénégal|
+SEN10|Cheikhou Kouyaté|Sénégal|
+SEN11|Papy Djilobodji|Sénégal|
+SEN12|Pape Gueye|Sénégal|
+SEN13|Photo d'équipe|Sénégal|
+SEN14|Lamine Camara|Sénégal|
+SEN15|Sadio Mané|Sénégal|
+SEN16|Iliman Ndiaye|Sénégal|
+SEN17|Nicolas Jackson|Sénégal|
+SEN18|Ismaïla Sarr|Sénégal|
+SEN19|Boulaye Dia|Sénégal|
+SEN20|Habib Diallo|Sénégal|
+URU1|Écusson Uruguay|Uruguay|foil
+URU2|Sergio Rochet|Uruguay|
+URU3|Martin Campaña|Uruguay|
+URU4|José María Giménez|Uruguay|
+URU5|Ronald Araújo|Uruguay|
+URU6|Diego Godín|Uruguay|
+URU7|Matias Viña|Uruguay|
+URU8|Agustín Olivera|Uruguay|
+URU9|Federico Valverde|Uruguay|
+URU10|Rodrigo Bentancur|Uruguay|
+URU11|Nahitan Nández|Uruguay|
+URU12|Lucas Torreira|Uruguay|
+URU13|Photo d'équipe|Uruguay|
+URU14|Facundo Pellistri|Uruguay|
+URU15|Facundo Torres|Uruguay|
+URU16|Nicolás De La Cruz|Uruguay|
+URU17|Maxi Gomez|Uruguay|
+URU18|Edinson Cavani|Uruguay|
+URU19|Darwin Núñez|Uruguay|
+URU20|Luis Suárez|Uruguay|
+ESP1|Écusson Espagne|Espagne|foil
+ESP2|Unai Simón|Espagne|
+ESP3|David Raya|Espagne|
+ESP4|Dani Carvajal|Espagne|
+ESP5|Robin Le Normand|Espagne|
+ESP6|Aymeric Laporte|Espagne|
+ESP7|Pau Cubarsí|Espagne|
+ESP8|Marc Cucurella|Espagne|
+ESP9|Alejandro Grimaldo|Espagne|
+ESP10|Rodri|Espagne|
+ESP11|Pedri|Espagne|
+ESP12|Fabián Ruiz|Espagne|
+ESP13|Photo d'équipe|Espagne|
+ESP14|Dani Olmo|Espagne|
+ESP15|Ferran Torres|Espagne|
+ESP16|Nico Williams|Espagne|
+ESP17|Lamine Yamal|Espagne|
+ESP18|Mikel Oyarzabal|Espagne|
+ESP19|Álvaro Morata|Espagne|
+ESP20|Joselu|Espagne|
+CVE1|Écusson Cap-Vert|Cap-Vert|foil
+CVE2|Vozinha|Cap-Vert|
+CVE3|Dylan Tavares|Cap-Vert|
+CVE4|Roberto Lopes|Cap-Vert|
+CVE5|Stopira|Cap-Vert|
+CVE6|Óscar Macedo|Cap-Vert|
+CVE7|Diney|Cap-Vert|
+CVE8|Andrezinho|Cap-Vert|
+CVE9|Kenny Rocha|Cap-Vert|
+CVE10|Gilson Benchimol|Cap-Vert|
+CVE11|Júnior Alves|Cap-Vert|
+CVE12|Patrick Andrade|Cap-Vert|
+CVE13|Photo d'équipe|Cap-Vert|
+CVE14|Garry Rodrigues|Cap-Vert|
+CVE15|Jamiro Monteiro|Cap-Vert|
+CVE16|Bryan Tavares|Cap-Vert|
+CVE17|Luca Waldschmidt|Cap-Vert|
+CVE18|Bebé|Cap-Vert|
+CVE19|Carlos Rodrigues|Cap-Vert|
+CVE20|Ryan Mendes|Cap-Vert|
+GHA1|Écusson Ghana|Ghana|foil
+GHA2|Lawrence Ati Zigi|Ghana|
+GHA3|Ibrahim Danlad|Ghana|
+GHA4|Daniel Amartey|Ghana|
+GHA5|Alexander Djiku|Ghana|
+GHA6|Abdul Rahman Baba|Ghana|
+GHA7|Gideon Mensah|Ghana|
+GHA8|Alidu Seidu|Ghana|
+GHA9|Thomas Partey|Ghana|
+GHA10|Salis Abdul Samed|Ghana|
+GHA11|Elisha Owusu|Ghana|
+GHA12|Baba Iddrisu|Ghana|
+GHA13|Photo d'équipe|Ghana|
+GHA14|Jordan Ayew|Ghana|
+GHA15|André Ayew|Ghana|
+GHA16|Osman Bukari|Ghana|
+GHA17|Antoine Semenyo|Ghana|
+GHA18|Kamaldeen Sulemana|Ghana|
+GHA19|Inaki Williams|Ghana|
+GHA20|Mohammed Kudus|Ghana|
+ALG1|Écusson Algérie|Algérie|foil
+ALG2|Rais M'Bolhi|Algérie|
+ALG3|Hichem Boudaoui|Algérie|
+ALG4|Ramy Bensebaini|Algérie|
+ALG5|Djamel Benlamri|Algérie|
+ALG6|Aissa Mandi|Algérie|
+ALG7|Youcef Atal|Algérie|
+ALG8|Mehdi Tahrat|Algérie|
+ALG9|Hossem Aouar|Algérie|
+ALG10|Sofiane Feghouli|Algérie|
+ALG11|Sâad Beguir|Algérie|
+ALG12|Amir Sayoud|Algérie|
+ALG13|Photo d'équipe|Algérie|
+ALG14|Ramiz Zerrouki|Algérie|
+ALG15|Mohamed Amine Amoura|Algérie|
+ALG16|Baghdad Bounedjah|Algérie|
+ALG17|Islam Slimani|Algérie|
+ALG18|Youcef Belaili|Algérie|
+ALG19|Riyad Mahrez|Algérie|
+ALG20|Andy Delort|Algérie|
+ARG1|Écusson Argentine|Argentine|foil
+ARG2|Emiliano Martínez|Argentine|
+ARG3|Germán Pezzella|Argentine|
+ARG4|Nahuel Molina|Argentine|
+ARG5|Cristian Romero|Argentine|
+ARG6|Nicolás Otamendi|Argentine|
+ARG7|Marcos Acuña|Argentine|
+ARG8|Nicolás Tagliafico|Argentine|
+ARG9|Rodrigo De Paul|Argentine|
+ARG10|Enzo Fernández|Argentine|
+ARG11|Leandro Paredes|Argentine|
+ARG12|Alexis Mac Allister|Argentine|
+ARG13|Photo d'équipe|Argentine|
+ARG14|Giovani Lo Celso|Argentine|
+ARG15|Ángel Di María|Argentine|
+ARG16|Paulo Dybala|Argentine|
+ARG17|Lautaro Martínez|Argentine|
+ARG18|Julián Álvarez|Argentine|
+ARG19|Alejandro Garnacho|Argentine|
+ARG20|Lionel Messi|Argentine|
+AUT1|Écusson Autriche|Autriche|foil
+AUT2|Patrick Pentz|Autriche|
+AUT3|Heinz Lindner|Autriche|
+AUT4|Stefan Posch|Autriche|
+AUT5|Philipp Mwene|Autriche|
+AUT6|Kevin Danso|Autriche|
+AUT7|Maximilian Wöber|Autriche|
+AUT8|Phillipp Lienhart|Autriche|
+AUT9|Gernot Trauner|Autriche|
+AUT10|Konrad Laimer|Autriche|
+AUT11|Nicolas Seiwald|Autriche|
+AUT12|Florian Grillitsch|Autriche|
+AUT13|Photo d'équipe|Autriche|
+AUT14|Xaver Schlager|Autriche|
+AUT15|Marcel Sabitzer|Autriche|
+AUT16|Christoph Baumgartner|Autriche|
+AUT17|Michael Gregoritsch|Autriche|
+AUT18|Patrick Wimmer|Autriche|
+AUT19|Marko Arnautovic|Autriche|
+AUT20|David Alaba|Autriche|
+COL1|Écusson Colombie|Colombie|foil
+COL2|Camilo Vargas|Colombie|
+COL3|David Ospina|Colombie|
+COL4|Daniel Muñoz|Colombie|
+COL5|Carlos Cuesta|Colombie|
+COL6|Yerry Mina|Colombie|
+COL7|Davinson Sánchez|Colombie|
+COL8|Johan Mojica|Colombie|
+COL9|Juan Cuadrado|Colombie|
+COL10|Mateus Uribe|Colombie|
+COL11|Wilmar Barrios|Colombie|
+COL12|Richard Ríos|Colombie|
+COL13|Photo d'équipe|Colombie|
+COL14|James Rodríguez|Colombie|
+COL15|Cucho Hernandez|Colombie|
+COL16|Luis Sinisterra|Colombie|
+COL17|Rafael Santos Borré|Colombie|
+COL18|Jhon Durán|Colombie|
+COL19|Luis Díaz|Colombie|
+COL20|Falcao|Colombie|
+ENG1|Écusson Angleterre|Angleterre|foil
+ENG2|Jordan Pickford|Angleterre|
+ENG3|Aaron Ramsdale|Angleterre|
+ENG4|Trent Alexander-Arnold|Angleterre|
+ENG5|Kyle Walker|Angleterre|
+ENG6|Marc Guéhi|Angleterre|
+ENG7|John Stones|Angleterre|
+ENG8|Harry Maguire|Angleterre|
+ENG9|Luke Shaw|Angleterre|
+ENG10|Declan Rice|Angleterre|
+ENG11|Kobbie Mainoo|Angleterre|
+ENG12|Conor Gallagher|Angleterre|
+ENG13|Photo d'équipe|Angleterre|
+ENG14|Jude Bellingham|Angleterre|
+ENG15|Phil Foden|Angleterre|
+ENG16|Jack Grealish|Angleterre|
+ENG17|Bukayo Saka|Angleterre|
+ENG18|Marcus Rashford|Angleterre|
+ENG19|Harry Kane|Angleterre|
+ENG20|Ollie Watkins|Angleterre|
+FRA1|Écusson France|France|foil
+FRA2|Mike Maignan|France|
+FRA3|Alphonse Areola|France|
+FRA4|Jules Koundé|France|
+FRA5|Dayot Upamecano|France|
+FRA6|Ibrahima Konaté|France|
+FRA7|William Saliba|France|
+FRA8|Theo Hernandez|France|
+FRA9|Lucas Hernandez|France|
+FRA10|N'Golo Kanté|France|
+FRA11|Aurélien Tchouaméni|France|
+FRA12|Adrien Rabiot|France|
+FRA13|Photo d'équipe|France|
+FRA14|Eduardo Camavinga|France|
+FRA15|Youssouf Fofana|France|
+FRA16|Ousmane Dembélé|France|
+FRA17|Marcus Thuram|France|
+FRA18|Kingsley Coman|France|
+FRA19|Kylian Mbappé|France|
+FRA20|Antoine Griezmann|France|
+CRO1|Écusson Croatie|Croatie|foil
+CRO2|Dominik Livaković|Croatie|
+CRO3|Ivica Ivušić|Croatie|
+CRO4|Josip Stanišić|Croatie|
+CRO5|Joško Gvardiol|Croatie|
+CRO6|Duje Ćaleta-Car|Croatie|
+CRO7|Borna Sosa|Croatie|
+CRO8|Martin Erlić|Croatie|
+CRO9|Luka Modrić|Croatie|
+CRO10|Mateo Kovačić|Croatie|
+CRO11|Marcelo Brozović|Croatie|
+CRO12|Mario Pašalić|Croatie|
+CRO13|Photo d'équipe|Croatie|
+CRO14|Lovro Majer|Croatie|
+CRO15|Nikola Vlašić|Croatie|
+CRO16|Ivan Perišić|Croatie|
+CRO17|Andrej Kramarić|Croatie|
+CRO18|Bruno Petković|Croatie|
+CRO19|Marko Pjaca|Croatie|
+CRO20|Luka Ivanušec|Croatie|
+PAN1|Écusson Panama|Panama|foil
+PAN2|Orlando Mosquera|Panama|
+PAN3|José Calderón|Panama|
+PAN4|Eric Davis|Panama|
+PAN5|Óscar Murillo|Panama|
+PAN6|Fidel Escobar|Panama|
+PAN7|Andrés Andrade|Panama|
+PAN8|Adalberto Carrasquilla|Panama|
+PAN9|Aníbal Godoy|Panama|
+PAN10|Édgar Bárcenas|Panama|
+PAN11|Abdiel Arroyo|Panama|
+PAN12|Freddy Góndola|Panama|
+PAN13|Photo d'équipe|Panama|
+PAN14|José Fajardo|Panama|
+PAN15|Cecilio Waterman|Panama|
+PAN16|Jovani Sherren|Panama|
+PAN17|Éric Davis|Panama|
+PAN18|Ismael Díaz|Panama|
+PAN19|Rolando Blackburn|Panama|
+PAN20|Blas Pérez|Panama|
+NOR1|Écusson Norvège|Norvège|foil
+NOR2|Orjan Nyland|Norvège|
+NOR3|Julian Ryerson|Norvège|
+NOR4|Leo Ostigård|Norvège|
+NOR5|Kristoffer Vassbakk Ajer|Norvège|
+NOR6|Marcus Holmgren Pedersen|Norvège|
+NOR7|David Møller Wolfe|Norvège|
+NOR8|Torbjørn Heggem|Norvège|
+NOR9|Morten Thorsby|Norvège|
+NOR10|Martin Ødegaard|Norvège|
+NOR11|Sander Berge|Norvège|
+NOR12|Andreas Schjelderup|Norvège|
+NOR13|Photo d'équipe|Norvège|
+NOR14|Patrick Berg|Norvège|
+NOR15|Erling Haaland|Norvège|
+NOR16|Alexander Sørloth|Norvège|
+NOR17|Aron Dønnum|Norvège|
+NOR18|Jorgen Strand Larsen|Norvège|
+NOR19|Antonio Nusa|Norvège|
+NOR20|Oscar Bobb|Norvège|
+IRQ1|Écusson Irak|Irak|foil
+IRQ2|Jalal Hassan|Irak|
+IRQ3|Mohammed Hameed|Irak|
+IRQ4|Ali Adnan|Irak|
+IRQ5|Rebin Sulaka|Irak|
+IRQ6|Amjed Attwan|Irak|
+IRQ7|Osama Rashid|Irak|
+IRQ8|Hussein Ali|Irak|
+IRQ9|Alaa Abbas|Irak|
+IRQ10|Bashar Resan|Irak|
+IRQ11|Safaa Hadi|Irak|
+IRQ12|Amir Al-Ammari|Irak|
+IRQ13|Photo d'équipe|Irak|
+IRQ14|Aymen Hussein|Irak|
+IRQ15|Humam Tariq|Irak|
+IRQ16|Ameen Al-Dabbagh|Irak|
+IRQ17|Mohanad Ali|Irak|
+IRQ18|Ahmed Yasin|Irak|
+IRQ19|Makram Jabbar|Irak|
+IRQ20|Ayman Hussein|Irak|
+POR1|Écusson Portugal|Portugal|foil
+POR2|Diogo Costa|Portugal|
+POR3|José Sá|Portugal|
+POR4|Rúben Dias|Portugal|
+POR5|João Cancelo|Portugal|
+POR6|Diogo Dalot|Portugal|
+POR7|Nuno Mendes|Portugal|
+POR8|Gonçalo Inácio|Portugal|
+POR9|Bernardo Silva|Portugal|
+POR10|Bruno Fernandes|Portugal|
+POR11|Rúben Neves|Portugal|
+POR12|Vitinha|Portugal|
+POR13|Photo d'équipe|Portugal|
+POR14|João Neves|Portugal|
+POR15|Pedro Neto|Portugal|
+POR16|Francisco Trincão|Portugal|
+POR17|João Félix|Portugal|
+POR18|Gonçalo Ramos|Portugal|
+POR19|Rafael Leão|Portugal|
+POR20|Cristiano Ronaldo|Portugal|
+COD1|Écusson Congo DR|Congo DR|foil
+COD2|Joël Kiassumbua|Congo DR|
+COD3|Gaël Kakuta|Congo DR|
+COD4|Chancel Mbemba|Congo DR|
+COD5|Arthur Masuaku|Congo DR|
+COD6|Ngonda Muzinga|Congo DR|
+COD7|Marcel Tisserand|Congo DR|
+COD8|Merveille Bokadi|Congo DR|
+COD9|Noah Sadiki|Congo DR|
+COD10|Théo Bongonda|Congo DR|
+COD11|Meschak Elia|Congo DR|
+COD12|Paul-José Mpoku|Congo DR|
+COD13|Photo d'équipe|Congo DR|
+COD14|Yoane Wissa|Congo DR|
+COD15|Brian Cipenga|Congo DR|
+COD16|Fiston Mayele|Congo DR|
+COD17|Cédric Bakambu|Congo DR|
+COD18|Silas|Congo DR|
+COD19|Nathanaël Mbuku|Congo DR|
+COD20|Dodi Lukebakio|Congo DR|
+UZB1|Écusson Ouzbékistan|Ouzbékistan|foil
+UZB2|Utkir Yusupov|Ouzbékistan|
+UZB3|Farrukh Savfiev|Ouzbékistan|
+UZB4|Sherzod Nasrullaev|Ouzbékistan|
+UZB5|Umar Eshmurodov|Ouzbékistan|
+UZB6|Husniddin Aliqulov|Ouzbékistan|
+UZB7|Rustamjon Ashurmatov|Ouzbékistan|
+UZB8|Khojiakbar Alijonov|Ouzbékistan|
+UZB9|Abdukodir Khusanov|Ouzbékistan|
+UZB10|Odiljon Hamrobekov|Ouzbékistan|
+UZB11|Otabek Shukurov|Ouzbékistan|
+UZB12|Jamshid Iskanderov|Ouzbékistan|
+UZB13|Photo d'équipe|Ouzbékistan|
+UZB14|Azizbek Turgunboev|Ouzbékistan|
+UZB15|Khojimat Erkinov|Ouzbékistan|
+UZB16|Eldor Shomurodov|Ouzbékistan|
+UZB17|Oston Urunov|Ouzbékistan|
+UZB18|Jaloliddin Masharipov|Ouzbékistan|
+UZB19|Abbosbek Fayzullaev|Ouzbékistan|
+UZB20|Dostonbek Khamdamov|Ouzbékistan|
+JOR1|Écusson Jordanie|Jordanie|foil
+JOR2|Yazeed Ababneh|Jordanie|
+JOR3|Mohammad Abu Zema|Jordanie|
+JOR4|Bachar Bani Yaseen|Jordanie|
+JOR5|Qusai Al-Bawab|Jordanie|
+JOR6|Yazan Al-Naimat|Jordanie|
+JOR7|Abdallah Nasib|Jordanie|
+JOR8|Ahmad Sarour|Jordanie|
+JOR9|Baha Faisal|Jordanie|
+JOR10|Faisal Alkhatib|Jordanie|
+JOR11|Hassan Abdel-Fattah|Jordanie|
+JOR12|Musa Al-Tamari|Jordanie|
+JOR13|Photo d'équipe|Jordanie|
+JOR14|Yazan Al-Arab|Jordanie|
+JOR15|Mousa Suleiman|Jordanie|
+JOR16|Nawaf Al-Mardi|Jordanie|
+JOR17|Mohammad Al-Dmeiri|Jordanie|
+JOR18|Zaid Darkhalil|Jordanie|
+JOR19|Ahmad Dhaifallah|Jordanie|
+JOR20|Hamza Al-Dardour|Jordanie|`;
+
+// FLAGS
+const FLAGS={
+  "Mexico":"🇲🇽","Afrique du Sud":"🇿🇦","Corée du Sud":"🇰🇷","Tchéquie":"🇨🇿",
+  "Canada":"🇨🇦","Bosnie-Herzégovine":"🇧🇦","Qatar":"🇶🇦","Suisse":"🇨🇭",
+  "Brésil":"🇧🇷","Maroc":"🇲🇦","Haïti":"🇭🇹","Écosse":"🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  "États-Unis":"🇺🇸","Paraguay":"🇵🇾","Australie":"🇦🇺","Turquie":"🇹🇷",
+  "Allemagne":"🇩🇪","Curaçao":"🇨🇼","Côte d'Ivoire":"🇨🇮","Équateur":"🇪🇨",
+  "Pays-Bas":"🇳🇱","Japon":"🇯🇵","Suède":"🇸🇪","Sénégal":"🇸🇳",
+  "Algérie":"🇩🇿","Argentine":"🇦🇷","Angleterre":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","Colombie":"🇨🇴",
+  "Portugal":"🇵🇹","France":"🇫🇷","Espagne":"🇪🇸","Italie":"🇮🇹",
+  "Croatie":"🇭🇷","Uruguay":"🇺🇾","Belgique":"🇧🇪","Ghana":"🇬🇭",
+  "Iran":"🇮🇷","Tunisie":"🇹🇳","Égypte":"🇪🇬","Nouvelle-Zélande":"🇳🇿",
+  "Arabie Saoudite":"🇸🇦","Congo DR":"🇨🇩","Cap-Vert":"🇨🇻","Norvège":"🇳🇴",
+  "Autriche":"🇦🇹","Panama":"🇵🇦","Irak":"🇮🇶","Ouzbékistan":"🇺🇿",
+  "Jordanie":"🇯🇴","Spéciaux":"⭐","FIFA Museum":"🏆"
+};
+
+// PARSE
+const STICKERS=RAW.trim().split('\n').map(l=>{
+  const p=l.split('|');
+  return{code:p[0],name:p[1],team:p[2],foil:p[3]==='foil'};
+});
+const TOTAL=STICKERS.length;
+const SPEC=['Spéciaux','FIFA Museum'];
+const TEAMS=[...new Set(STICKERS.filter(s=>!SPEC.includes(s.team)).map(s=>s.team))].sort((a,b)=>a.localeCompare(b,'fr'));
+const KEY='panini_wc2026_v2';
+
+let col={};
+try{col=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{}
+function save(){localStorage.setItem(KEY,JSON.stringify(col));}
+function getS(c){return col[c]||0;}
+function cycle(c){const v=(getS(c)+1)%3;if(v===0)delete col[c];else col[c]=v;save();updateStats();}
+
+function updateStats(){
+  const owned=Object.values(col).filter(v=>v>=1).length;
+  const dbl=Object.values(col).filter(v=>v===2).length;
+  const miss=TOTAL-owned;
+  const pct=Math.round(owned/TOTAL*100);
+  document.getElementById('pct-num').textContent=pct+'%';
+  document.getElementById('pct-sub').textContent=owned+' / '+TOTAL;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('s-owned').textContent=owned;
+  document.getElementById('s-miss').textContent=miss;
+  document.getElementById('s-dbl').textContent=dbl;
+  document.getElementById('tab-miss-btn').textContent='❌ Manquants ('+miss+')';
+  document.getElementById('tab-dbl-btn').textContent='🔁 Doubles ('+dbl+')';
+}
+
+let curTab='album';
+function showTab(t,btn){
+  curTab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['album','manquants','doubles','partager'].forEach(id=>{
+    document.getElementById('tab-'+id).style.display=id===t?'block':'none';
+  });
+  if(t==='manquants')renderList('miss');
+  if(t==='doubles')renderList('dbl');
+  if(t==='album')closeTeam();
+}
+
+function renderSpecials(){
+  const c=document.getElementById('special-chips');
+  c.innerHTML='';
+  STICKERS.filter(s=>SPEC.includes(s.team)).forEach(s=>{
+    const st=getS(s.code);
+    const el=document.createElement('span');
+    el.className='chip'+(s.foil?' foil':'')+(st===1?' owned':st===2?' double':'');
+    el.title=s.code+' — '+s.name+(s.team==='FIFA Museum'?' (Museum)':'');
+    el.textContent=s.code+(st===2?' ×2':'');
+    el.onclick=()=>{cycle(s.code);renderSpecials();};
+    c.appendChild(el);
+  });
+}
+
+function renderTeamGrid(filter=''){
+  const g=document.getElementById('team-grid');
+  g.innerHTML='';
+  TEAMS.filter(t=>t.toLowerCase().includes(filter.toLowerCase())).forEach(team=>{
+    const ts=STICKERS.filter(s=>s.team===team);
+    const owned=ts.filter(s=>getS(s.code)>=1).length;
+    const pct=Math.round(owned/ts.length*100);
+    const card=document.createElement('button');
+    card.className='team-card'+(pct===100?' complete':'');
+    card.innerHTML=`<div class="team-flag">${FLAGS[team]||'🏳️'}</div>
+      <div class="team-name">${team}</div>
+      <div class="team-pbar"><div class="team-pfill" style="width:${pct}%"></div></div>
+      <div class="team-count">${owned}/${ts.length}${pct===100?' ✓':''}</div>`;
+    card.onclick=()=>openTeam(team);
+    g.appendChild(card);
+  });
+}
+
+function filterTeams(v){renderTeamGrid(v);}
+
+let openTeamName=null;
+function openTeam(team){
+  openTeamName=team;
+  document.getElementById('team-grid').style.display='none';
+  document.getElementById('search-box').style.display='none';
+  document.getElementById('div-specials').style.display='none';
+  document.getElementById('team-detail').style.display='block';
+  document.getElementById('team-detail-title').textContent=(FLAGS[team]||'🏳️')+' '+team;
+  renderTeamDetail();
+}
+function closeTeam(){
+  openTeamName=null;
+  document.getElementById('team-grid').style.display='grid';
+  document.getElementById('search-box').style.display='block';
+  document.getElementById('div-specials').style.display='block';
+  document.getElementById('team-detail').style.display='none';
+  renderTeamGrid();
+}
+function renderTeamDetail(){
+  const g=document.getElementById('sticker-grid');
+  g.innerHTML='';
+  STICKERS.filter(s=>s.team===openTeamName).forEach(s=>{
+    const st=getS(s.code);
+    // Apply custom overrides if any
+    const ov=getOverride(s.code);
+    const displayCode=ov.code||s.code;
+    const displayName=ov.name||s.name;
+    const displayFoil=ov.foil!==undefined?ov.foil:s.foil;
+    const isEdited=!!(ov.code||ov.name||ov.foil!==undefined);
+    const card=document.createElement('div');
+    card.className='sticker-card'+(st===1?' owned':st===2?' double':'');
+    card.innerHTML=`<div class="sc-code">${displayCode}${displayFoil?' ✨':''}${isEdited?'<span style="color:#ffa726;font-size:9px;margin-left:3px">✏</span>':''}</div>
+      <div class="sc-name">${displayName}</div>
+      <div class="sc-status">${st===1?'✓ Possédé':st===2?'🔁 En double':'□ Manquant'}</div>
+      <button class="edit-btn" onclick="event.stopPropagation();openEditModal('${s.code}')" title="Modifier">✏️</button>`;
+    card.onclick=()=>{cycle(s.code);renderTeamDetail();updateStats();};
+    g.appendChild(card);
+  });
+}
+
+// ── SYSTÈME D'ÉDITION ──────────────────────────────
+const EDIT_KEY='panini_wc2026_edits';
+let edits={};
+try{edits=JSON.parse(localStorage.getItem(EDIT_KEY)||'{}');}catch{}
+function saveEdits(){localStorage.setItem(EDIT_KEY,JSON.stringify(edits));}
+function getOverride(code){return edits[code]||{};}
+
+let editingCode=null;
+function openEditModal(code){
+  editingCode=code;
+  const s=STICKERS.find(x=>x.code===code);
+  if(!s)return;
+  const ov=getOverride(code);
+  document.getElementById('edit-code').value=ov.code||s.code;
+  document.getElementById('edit-name').value=ov.name||s.name;
+  document.getElementById('edit-foil').checked=ov.foil!==undefined?ov.foil:s.foil;
+  document.getElementById('edit-overlay').classList.add('open');
+}
+function closeEditModal(e){
+  if(e&&e.target!==document.getElementById('edit-overlay'))return;
+  document.getElementById('edit-overlay').classList.remove('open');
+  editingCode=null;
+}
+function saveEditSticker(){
+  if(!editingCode)return;
+  const s=STICKERS.find(x=>x.code===editingCode);
+  const newCode=document.getElementById('edit-code').value.trim();
+  const newName=document.getElementById('edit-name').value.trim();
+  const newFoil=document.getElementById('edit-foil').checked;
+  const ov={};
+  if(newCode&&newCode!==s.code)ov.code=newCode;
+  if(newName&&newName!==s.name)ov.name=newName;
+  if(newFoil!==s.foil)ov.foil=newFoil;
+  if(Object.keys(ov).length>0)edits[editingCode]=ov;
+  else delete edits[editingCode];
+  saveEdits();
+  document.getElementById('edit-overlay').classList.remove('open');
+  editingCode=null;
+  renderTeamDetail();
+  renderTeamGrid();
+}
+function resetEditSticker(){
+  if(!editingCode)return;
+  const s=STICKERS.find(x=>x.code===editingCode);
+  document.getElementById('edit-code').value=s.code;
+  document.getElementById('edit-name').value=s.name;
+  document.getElementById('edit-foil').checked=s.foil;
+  delete edits[editingCode];
+  saveEdits();
+  document.getElementById('edit-overlay').classList.remove('open');
+  editingCode=null;
+  renderTeamDetail();
+  renderTeamGrid();
+}
+// Close modal with Escape key
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditModal({target:document.getElementById('edit-overlay')});});
+
+
+function renderList(type){
+  const isMiss=type==='miss';
+  const list=STICKERS.filter(s=>isMiss?getS(s.code)===0:getS(s.code)===2);
+  const cont=document.getElementById(isMiss?'miss-list':'dbl-list');
+  document.getElementById(isMiss?'miss-count':'dbl-count').textContent=list.length;
+  cont.innerHTML='';
+  if(!list.length){cont.innerHTML='<div class="empty-msg">🎉 Aucun sticker ici !</div>';return;}
+  const groups={};
+  list.forEach(s=>{(groups[s.team]=groups[s.team]||[]).push(s);});
+  Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([team,stickers])=>{
+    const sec=document.createElement('div');
+    sec.className='list-section';
+    const chips=stickers.map(s=>{
+      const st=getS(s.code);
+      return`<span class="chip${s.foil?' foil':''}${st===1?' owned':st===2?' double':''}"
+        title="${s.name}" onclick="cycleAndRefresh('${s.code}','${type}')">${s.code}</span>`;
+    }).join('');
+    sec.innerHTML=`<div class="list-team-label">${FLAGS[team]||'🏳️'} ${team} (${stickers.length})</div><div class="chips">${chips}</div>`;
+    cont.appendChild(sec);
+  });
+}
+
+function cycleAndRefresh(code,type){
+  cycle(code);renderList(type);
+  if(openTeamName)renderTeamDetail();
+  renderSpecials();renderTeamGrid();
+}
+
+function generateShare(type){
+  const isMiss=type==='miss';
+  const list=STICKERS.filter(s=>isMiss?getS(s.code)===0:getS(s.code)===2);
+  const owned=Object.values(col).filter(v=>v>=1).length;
+  const pct=Math.round(owned/TOTAL*100);
+  const groups={};
+  list.forEach(s=>{(groups[s.team]=groups[s.team]||[]).push(s.code);});
+  let txt=`🏆 Panini FIFA World Cup 2026™\n`;
+  txt+=`📊 ${pct}% complété (${owned}/${TOTAL})\n`;
+  txt+=(isMiss?`❌ MANQUANTS`:`🔁 EN DOUBLE`)+` — ${list.length} sticker${list.length>1?'s':''}\n\n`;
+  Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([team,codes])=>{
+    txt+=`${FLAGS[team]||'🏳️'} ${team}: ${codes.join(', ')}\n`;
+  });
+  txt+=`\n📱 Panini WC2026 Manager`;
+  document.getElementById('share-area').value=txt;
+  document.getElementById('copy-btn').style.display='inline-block';
+  if(curTab!=='partager'){
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab')[3].classList.add('active');
+    ['album','manquants','doubles','partager'].forEach(id=>{
+      document.getElementById('tab-'+id).style.display=id==='partager'?'block':'none';
+    });
+    curTab='partager';
+  }
+}
+
+function copyShare(){
+  const a=document.getElementById('share-area');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(a.value).then(()=>{
+      const b=document.getElementById('copy-btn');
+      b.textContent='✅ Copié !';
+      setTimeout(()=>b.textContent='📋 Copier',2000);
+    });
+  }else{a.select();document.execCommand('copy');}
+}
+
+// INIT
+renderSpecials();renderTeamGrid();updateStats();
+</script>
+</body>
+</html>
